@@ -3,240 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vamsi Amujure</title>
-<meta name="description" content="Vamsi Amujure. Math-CS at UC San Diego. Building InkTeX, and doing research on whether language models use the reasoning they write down.">
+<title>Srivamsi Amujure</title>
+<meta name="description" content="Srivamsi (Vamsi) Amujure, Math-CS at UC San Diego. Research on chain-of-thought faithfulness and interpretability at Algoverse; building InkTeX and ThriftLM.">
+<meta property="og:title" content="Srivamsi Amujure">
+<meta property="og:description" content="Srivamsi (Vamsi) Amujure, Math-CS at UC San Diego. Research on chain-of-thought faithfulness and interpretability at Algoverse; building InkTeX and ThriftLM.">
+<meta property="og:image" content="https://samujure.github.io/Personal-Portfolio/img/portrait.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<header class="spread hero">
-  <div class="txt">
-    <nav aria-label="Sections">
-      <a href="#work">built</a><a href="#research">research</a><a href="#worlds">worlds</a><a href="#shelf">shelf</a><a href="#now">now</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Srivamsi Amujure</a>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="research.html">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="writing.html">Writing</a>
+      <a href="notes.html">Notes</a>
+      <a href="shelf.html">Shelf</a>
+      <a href="cv.html">CV</a>
     </nav>
-    <div>
-      <h1>vamsi</h1>
-      <p class="lede">i like it when things show their work. so i'm building an app that turns handwritten math into LaTeX, and i do research on whether language models actually use the reasoning they write down. math-cs at uc san diego.</p>
-    </div>
-  </div>
-  <!-- The hero copies img/bear.jpg (credited in the footer). With no data-count the page picks a budget from how busy
-       the photo is. data-paint="geisel" is the fallback if the photo cannot load. See README. -->
-  <figure class="art" data-photo="img/bear.jpg" data-paint="geisel" data-type="tri" data-quip="close enough.">
-    <canvas role="img" aria-label="Warren Bear (Tim Hawkinson's Bear), a giant sculpture of stacked boulders, lit in blue and orange at night, drawn from overlapping triangles"></canvas>
-    <figcaption class="tag"><span class="stat"></span><button type="button" class="peek" title="Hold to see the picture it is copying">hold to peek</button><button type="button" class="redo">redo</button></figcaption>
-  </figure>
-  <div class="lab">
-    <p>that's warren bear: 180 tons of boulders in the engineering courtyard, and every cs triton's favourite thing on campus. it's being drawn right now. a hill climber tries a random shape, keeps it if the picture gets less wrong, and repeats. pick what it draws with:</p>
-    <div class="pick" role="group" aria-label="Shape the hill climber draws with">
-      <button type="button" data-type="tri" aria-pressed="true">triangles</button>
-      <button type="button" data-type="rell" aria-pressed="false">blobs</button>
-      <button type="button" data-type="rect" aria-pressed="false">bricks</button>
-      <button type="button" data-type="circ" aria-pressed="false">dots</button>
-    </div>
-    <div class="dial">
-      <label for="count">and how many it gets: <output id="count-out" for="count">360</output></label>
-      <input type="range" id="count" min="0" max="100" step="1" value="33">
-    </div>
-    <div class="pick">
-      <label class="file">use your own photo<input class="vh" type="file" id="photo" accept="image/*"></label>
-      <button type="button" id="photo-back" hidden>back to the original</button>
-    </div>
-    <p id="photo-note" aria-live="polite"></p>
   </div>
 </header>
+<hr class="rule">
 
-<main>
-<section class="band" id="work">
-  <h2>stuff i built.</h2>
-  <p>the finished-enough ones. everything else is grounded until it ships.</p>
-</section>
-
-<section class="spread" style="--bg:var(--ink);--fg:var(--white)">
-  <figure class="art" data-paint="inktex" data-type="rell" data-count="240" data-quip="more legible than my actual notes.">
-    <canvas role="img" aria-label="An integral sign in pale ink on blue, drawn from overlapping ellipses"></canvas>
-    <figcaption class="tag"><span class="stat"></span><button type="button" class="peek" title="Hold to see the picture it is copying">hold to peek</button><button type="button" class="redo">redo</button></figcaption>
-  </figure>
-  <div class="txt">
-    <h3 class="name" style="--fit:31cqw">inktex</h3>
-    <p class="hook">write math by hand. get LaTeX back.</p>
-    <p>a handwriting-first overleaf for ipad. you write, it typesets, live. the recognition model is mine, trained on pen strokes instead of screenshots, and nothing you write gets shipped off to somebody's API. i started it because typing <code>\frac{}{}</code> forty times a night was becoming my whole personality.</p>
-    <dl class="facts">
-      <dt>status</dt><dd>building v2. ships feb 2027.</dd>
-      <dt>error rate</dt><dd><span class="tbd">tbd</span> vs 5.49% for the stroke baseline in the MathWriting paper</dd>
-      <dt>before this</dt><dd>a chrome extension, and before that a small CNN called <a href="https://github.com/samujure/BUDDHI.v0.1.0">buddhi</a></dd>
-      <dt>links</dt><dd><a href="https://github.com/samujure/InkTeX">repo</a> <span class="tbd">testflight</span></dd>
-    </dl>
-  </div>
-</section>
-
-<section class="spread flip" style="--bg:var(--mint);--fg:var(--white)">
-  <figure class="art" data-paint="thrift" data-type="rect" data-count="240" data-quip="cached. the next one is free.">
-    <canvas role="img" aria-label="Two gold coins with a cent sign on green, drawn from overlapping rectangles"></canvas>
-    <figcaption class="tag"><span class="stat"></span><button type="button" class="peek" title="Hold to see the picture it is copying">hold to peek</button><button type="button" class="redo">redo</button></figcaption>
-  </figure>
-  <div class="txt">
-    <h3 class="name" style="--fit:24cqw;--track:-.03em">thriftlm</h3>
-    <p class="hook">your agent already solved this last tuesday.</p>
-    <p>thriftlm caches the plans LLM agents come up with, so you stop paying for the same thought twice. a few papers' worth of ideas plus some of my own, and you can pip install it.</p>
-    <dl class="facts">
-      <dt>status</dt><dd>shipped. it's on PyPI.</dd>
-      <dt>savings</dt><dd><span class="tbd">tbd</span> measured on a real coding-agent run</dd>
-      <dt>next</dt><dd>making it work inside claude code</dd>
-      <dt>links</dt><dd><a href="https://pypi.org/project/thriftlm/">pypi</a> <a href="https://github.com/samujure/ThriftLM">repo</a></dd>
-    </dl>
-  </div>
-</section>
-
-<section class="spread" style="--bg:var(--yolk);--fg:var(--black)">
-  <figure class="art" data-paint="llm" data-type="circ" data-count="520" data-alpha="215" data-quip="you see the question mark, right?">
-    <canvas role="img" aria-label="A colour vision test plate hiding a question mark, drawn from overlapping circles"></canvas>
-    <figcaption class="tag"><span class="stat"></span><button type="button" class="peek" title="Hold to see the picture it is copying">hold to peek</button><button type="button" class="redo">redo</button></figcaption>
-  </figure>
-  <div class="txt">
-    <h3 class="name" style="--fit:27cqw">name that llm</h3>
-    <p class="hook">18 chatbots, one paragraph. who wrote it?</p>
-    <p>a kaggle competition where you fingerprint which model wrote a short passage. i'm doing it over winter break, for fun and to find out what gives each model away. the picture is a colour vision test with a question mark in it. probably.</p>
-    <dl class="facts">
-      <dt>when</dt><dd>dec 16 to jan 13</dd>
-      <dt>after</dt><dd>a write-up and a guess-the-model game, right here</dd>
-      <dt>result</dt><dd><span class="tbd">tbd</span> i'll post it even if it's embarrassing</dd>
-    </dl>
-  </div>
-</section>
-
-<section class="spread flip" style="--bg:var(--coral);--fg:var(--black)">
-  <figure class="art" data-paint="atlas" data-type="tri" data-count="260" data-quip="converged. allegedly.">
-    <canvas role="img" aria-label="A loss surface with four valleys, drawn from overlapping triangles, with an optimiser's path traced over it"></canvas>
-    <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <path class="descent" pathLength="1" fill="none" stroke="#fff" stroke-width=".62" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>
-      <circle class="from" r="1.5" fill="none" stroke="#fff" stroke-width=".62"/>
-      <circle class="to" r="1.5" fill="#fff"/>
-    </svg>
-    <figcaption class="tag"><span class="stat"></span><button type="button" class="peek" title="Hold to see the picture it is copying">hold to peek</button><button type="button" class="redo">redo</button></figcaption>
-  </figure>
-  <div class="txt">
-    <h3 class="name" style="--fit:23cqw">gradient atlas</h3>
-    <p class="hook">the math behind ML, drawn instead of hand-waved.</p>
-    <p>six chapters of visualizations in manim, three.js and mafs, built out of my own study notes. the picture is a real loss surface (himmelblau's function), and the white line is an optimizer actually running on it. hit redo and it rolls off the hill in a new direction.</p>
-    <dl class="facts">
-      <dt>made with</dt><dd>manim, three.js, mafs</dd>
-      <dt>links</dt><dd><a href="https://github.com/samujure/GradientAtlas">repo</a> <span class="tbd">live link</span></dd>
-    </dl>
-  </div>
-</section>
-
-<section class="band" id="research">
-  <h2>research.</h2>
-  <p>interpretability, mostly. whether the reasoning a model writes down is the reasoning it uses.</p>
-</section>
-<section class="spread" style="--bg:var(--white);--fg:var(--black)">
-  <figure class="art" data-paint="cot" data-type="tri" data-count="220" data-quip="">
-    <canvas role="img" aria-label="A therefore sign: three glowing dots, one of them red, drawn from overlapping triangles"></canvas>
-    <figcaption class="tag"><span class="stat"></span><button type="button" class="peek" title="Hold to see the picture it is copying">hold to peek</button><button type="button" class="redo">redo</button></figcaption>
-  </figure>
-  <article class="txt paper">
-    <p class="status">Paper, in preparation</p>
-    <h3 class="ptitle">Does CoT Causally Affect Model Behavior?</h3>
-    <p class="authors"><b>Srivamsi Amujure</b>*, <span class="tbd">co-authors</span><br><small>*Equal contribution. Work done at Algoverse, advised by Darpan Aswal (Université Grenoble Alpes).</small></p>
-    <p class="venue">Planned submission: an EACL 2027 workshop (non-archival).</p>
-    <p class="abstract">Language models often write out a chain of thought before they answer. We ask whether that chain of thought causally shapes the final answer, or is produced alongside it without driving it. We intervene on the reasoning across several models and measure whether, and by how much, the answer changes.</p>
-    <dl class="facts">
-      <dt>My role</dt><dd>Co-first author. The research question came from the student team. <span class="tbd">what you ran or built</span></dd>
-      <dt>Result</dt><dd><span class="tbd">main finding, one sentence, plus the figure</span></dd>
-      <dt>Links</dt><dd><span class="tbd">paper</span> <span class="tbd">code</span></dd>
-    </dl>
-  </article>
-</section>
-
-<section class="band" id="worlds">
-  <h2>i also make up worlds.</h2>
-  <p>nobody asked. two so far.</p>
-</section>
-<div class="pair">
-  <article style="--bg:var(--deep);--fg:var(--white)">
-    <figure class="art" data-paint="starfall" data-type="tri" data-count="280" data-quip="do not wish on that one.">
-      <canvas role="img" aria-label="A meteor falling over a mountain in a dark sea, drawn from overlapping triangles"></canvas>
-      <figcaption class="tag"><span class="stat"></span><button type="button" class="peek" title="Hold to see the picture it is copying">hold to peek</button><button type="button" class="redo">redo</button></figcaption>
-    </figure>
-    <div class="txt">
-      <h3 class="name" style="--fit:24cqw;--track:-.035em">starfall</h3>
-      <p class="hook">the gods tried to reboot the universe. it broke the timeline instead.</p>
-      <p>a novel series. vidyut and surya have to live through the ages in the wrong order. it goes about how you'd expect.</p>
-      <p><span class="tbd">chapter one goes here</span></p>
+<main id="main">
+<!-- ======================= OPENING BLURB ======================= -->
+<section class="hero">
+  <div class="wrap">
+    <img class="portrait" src="img/portrait.jpg" alt="Vamsi, in glasses and a dark shirt, in front of a carved stone temple wall at dusk" width="200" height="200">
+    <div>
+    <h1>Hi, I'm Vamsi.</h1>
+    <p class="lede">
+      I study math and computer science at UC San Diego. I care about AI safety, and right now that means interpretability: whether the reasoning a language model writes down is the reasoning it actually uses.
+    </p>
+    <p>
+      I'm a student researcher at <a href="research.html">Algoverse</a>, where I'm co-authoring a paper on whether chain of thought causally affects model behavior. On the side I'm building <a href="projects.html#inktex">InkTeX</a>, which turns handwritten math into LaTeX, and I maintain <a href="https://pypi.org/project/thriftlm/">ThriftLM</a>, a plan cache for LLM agents.
+    </p>
+    <p>
+      Before that I automated data pipelines at Scripps Institution of Oceanography. I also read several books at once and keep a <a href="shelf.html">shelf</a> of them here.
+    </p>
+    <div class="links">
+      <a href="https://github.com/samujure">GitHub</a>
+      <a href="https://www.linkedin.com/in/srivamsi-amujure">LinkedIn</a>
+      <a href="cv.html">CV</a>
+      <!-- Email goes here once Vamsi picks which address to publish. -->
     </div>
-  </article>
-  <article style="--bg:var(--plum);--fg:var(--white)">
-    <figure class="art" data-paint="wraith" data-type="rect" data-count="320" data-quip="he's in there somewhere.">
-      <canvas role="img" aria-label="A vertical neon city under a hovering ship, drawn from overlapping rectangles"></canvas>
-      <figcaption class="tag"><span class="stat"></span><button type="button" class="peek" title="Hold to see the picture it is copying">hold to peek</button><button type="button" class="redo">redo</button></figcaption>
-    </figure>
-    <div class="txt">
-      <h3 class="name" style="--fit:15.5cqw">the wraith &amp; vespera</h3>
-      <p class="hook">the city's criminals are scared of a monster. it's one guy.</p>
-      <p>a comic. after world war three, aliens own the economy and the city only grows upward. nobody has survived meeting him, so the stories got out of hand.</p>
-      <p><span class="tbd">first inked page goes here</span></p>
     </div>
-  </article>
-</div>
-
-<section class="spread" id="shelf" style="--bg:var(--teal);--fg:var(--white)">
-  <figure class="art" data-paint="shelf" data-type="rrect" data-count="240" data-quip="alphabetised by vibes.">
-    <canvas role="img" aria-label="A shelf of colourful books, drawn from overlapping rectangles"></canvas>
-    <figcaption class="tag"><span class="stat"></span><button type="button" class="peek" title="Hold to see the picture it is copying">hold to peek</button><button type="button" class="redo">redo</button></figcaption>
-  </figure>
-  <div class="txt">
-    <h2 class="name" style="--fit:22cqw">the shelf</h2>
-    <p class="hook">i read a few books at once and finish most of them.</p>
-    <div class="books">
-      <div class="open"><h3>open right now</h3><ul><li>the art of war</li><li>the mahabharata (debroy)</li></ul></div>
-      <div><h3>finished</h3><ul><li>the odyssey</li><li>the aeneid</li><li>herodotus, histories</li><li>aristophanes, clouds</li><li>sallust, catiline</li><li>mandeville's travels</li><li>intro to statistical learning</li><li>mathematics for ML</li></ul></div>
-      <div class="next"><h3>up next</h3><ul><li>dune</li><li>gödel, escher, bach</li><li>the dream machine</li><li>masters of doom</li><li>isaacson's leonardo</li></ul></div>
-    </div>
-    <form class="rec" id="rec">
-      <h3>what should i read next?</h3>
-      <label for="rec-title">the book<input id="rec-title" name="title" required maxlength="80" autocomplete="off"></label>
-      <label for="rec-why">why i'd like it, in one line<input id="rec-why" name="why" maxlength="120" autocomplete="off"></label>
-      <label for="rec-who">who's asking<input id="rec-who" name="who" maxlength="40" autocomplete="off"></label>
-      <button type="submit">add to the pile</button>
-      <small>prototype: this only saves in your browser. the real one sends it to me first, so nobody can put fifty shades on my website.</small>
-      <ul class="pile" id="pile" aria-live="polite"></ul>
-    </form>
   </div>
 </section>
 
-<section class="now" id="now">
-  <div>
-    <h2>right now</h2>
-    <ul>
-      <li>submitting the chain-of-thought paper (dec 15)</li>
-      <li>building inktex v2 for ipad (feb 28)</li>
-      <li>losing gracefully on kaggle (until jan 13)</li>
-      <li>the mahabharata, one volume at a time</li>
+<!-- ======================= SELECTED WORK ======================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <a class="more" href="projects.html">All projects</a>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <a class="tile" href="research.html"><img src="img/tiles/cot.svg" alt="Chalk sketch: a question, four reasoning steps and an answer in a chain; a corrupted run above patches step three, and a note asks whether the answer moves" width="800" height="500"></a>
+        <h3><a href="research.html">Does Chain-of-Thought Causally Affect Model Behavior?</a></h3>
+        <div class="meta">Paper in preparation · Algoverse · 2026</div>
+        <p>Co-first author. We intervene on a model's written reasoning and measure whether its final answer changes, to tell reasoning that drives the answer from reasoning written alongside it. I reproduced implicit post-hoc rationalization on four open models and ran causal tracing over the chain of thought.</p>
+        <div class="card-links">
+          <a href="research.html">details</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a class="tile" href="projects.html#inktex"><img src="img/tiles/inktex.svg" alt="Chalk sketch: a handwritten integral of x squared from 0 to 1, an arrow, and the same expression typed out as LaTeX" width="800" height="500"></a>
+        <h3><a href="projects.html#inktex">InkTeX</a></h3>
+        <div class="meta">Handwritten math to LaTeX · 2026</div>
+        <p>Write math by hand, get LaTeX back. The first version was a Chrome extension running my own CNN entirely in the browser: 98.76% accuracy on 72 symbol classes, trained on 270k images. Now rebuilding it as a handwriting-first editor for iPad.</p>
+        <div class="card-links">
+          <a href="https://github.com/samujure/InkTeX">code</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a class="tile" href="projects.html#thriftlm"><img src="img/tiles/thriftlm.svg" alt="Chalk sketch: an agent's plan tree is stored in a plan cache, and on a later run the same plan comes back with fresh slots filled in, with no planner call" width="800" height="500"></a>
+        <h3><a href="projects.html#thriftlm">ThriftLM</a></h3>
+        <div class="meta">Python package on PyPI · 2024 – present</div>
+        <p>A cache layer for LLM apps. Version 1 catches repeated or reworded queries before they reach the provider. Version 2 caches the plans agents make, so a similar task gets a validated plan back with fresh context filled in, and the planner never runs.</p>
+        <div class="card-links">
+          <a href="https://pypi.org/project/thriftlm/">pypi</a>
+          <a href="https://samujure.github.io/ThriftLM/">docs</a>
+          <a href="https://github.com/samujure/ThriftLM">code</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a class="tile" href="projects.html#doomsday"><img src="img/tiles/doomsday.svg" alt="Chalk sketch: a half-circle gauge labelled P of catastrophe fed by five risk domains, above the formula P of catastrophe equals P of danger times P of catastrophe given danger" width="800" height="500"></a>
+        <h3><a href="projects.html#doomsday">Doomsday Model</a></h3>
+        <div class="meta">Probabilistic threat engine · in progress</div>
+        <p>A quantitative alternative to the Doomsday Clock, across nuclear, climate, biosecurity, AI and geopolitical risk. Hawkes processes, hidden Markov models, Bayesian priors and a t-copula, written up in a 65+ page LaTeX manuscript, with a React and D3 dashboard.</p>
+        <div class="card-links">
+          <a href="https://github.com/samujure/DoomsdayModel">code</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WRITING ======================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Writing</h2>
+      <a class="more" href="writing.html">All writing</a>
+    </div>
+    <p class="note">Putting a few pieces together. Up soon.</p>
+  </div>
+</section>
+
+<!-- ======================= EXPERIENCE ======================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Experience</h2>
+    </div>
+    <!-- one <li> per line; <small> is the optional second line -->
+    <ul class="list">
+      <li><span class="when">2026</span><span class="what">Student Researcher, Algoverse <small>LLM interpretability: chain-of-thought faithfulness</small></span></li>
+      <li><span class="when">2025</span><span class="what">Development Assistant, Scripps Institution of Oceanography <small>Python automation for donor data and gift acknowledgments</small></span></li>
+      <li><span class="when">2023</span><span class="what">Research Intern, SPARC <small>Modelling elephant movement to give villages early warning</small></span></li>
+      <li><span class="when">2023</span><span class="what">Research Intern, Indian Institute of Soil and Water Conservation <small>GIS mapping of farmland for watershed planning in the Eastern Ghats</small></span></li>
     </ul>
   </div>
-  <div>
-    <h2>grounded until april</h2>
-    <p>a surveillance AI named after the one batman built and regretted. a kitchen camera that reports whoever left dishes in the sink. a game world where the NPCs have egos.</p>
-    <p>none of them get touched until the first list is done.</p>
-  </div>
-  <div>
-    <h2>say hi</h2>
-    <p><a href="https://github.com/samujure">github</a> <span class="tbd">email</span> <span class="tbd">x</span></p>
-    <p>i reply fastest to book recommendations and people who found a bug.</p>
+</section>
+
+<!-- ======================= TRAINING AND COMMUNITY ======================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Training and community</h2>
+    </div>
+    <ul class="list">
+      <li><span class="when">2026</span><span class="what">ARENA <small>Working through the curriculum on my own</small></span></li>
+      <!-- Add once finished: <li><span class="when">2027</span><span class="what">BlueDot Impact, Technical AI Safety <small></small></span></li> -->
+      <li><span class="when">2026</span><span class="what">AIA UCSD <small>Member</small></span></li>
+      <li><span class="when">2024</span><span class="what"><a href="https://spis.ucsd.edu/">UCSD SPIS</a> <small>Five weeks living on campus before freshman year, learning machine learning and programming through projects with CSE faculty. One of the best times of my life.</small></span></li>
+    </ul>
   </div>
 </section>
 </main>
 
-<footer>
-  <p>every picture on this page is drawn in your browser while you watch. the method is <a href="https://github.com/fogleman/primitive">Primitive</a> by Michael Fogleman, used under the <a href="https://github.com/fogleman/primitive/blob/0373c216458be1c4b40655b796a3aefedf8b7d23/LICENSE.md">MIT license</a>: try random shapes, keep the ones that help. one change from the original: the shapes it tries get smaller as the picture fills in. the typeface is Bricolage Grotesque. site by vamsi and claude.</p>
-  <p>top picture: <i>Bear</i> (2005), Tim Hawkinson, <a href="https://stuartcollection.ucsd.edu/artist/hawkinson.html">Stuart Collection</a>, UC San Diego. photo: UC San Diego.</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Srivamsi Amujure · UC San Diego · <a href="https://github.com/samujure">github.com/samujure</a></span>
+    <span>Landscape: <a href="https://github.com/LingDong-/shan-shui-inf">{Shan, Shui}*</a> by Lingdong Huang</span>
+  </div>
 </footer>
-
-<!-- Order matters: the engine, then the pictures it copies, then the page. No build step. -->
-<script src="js/prim.js"></script>
-<script src="js/art.js"></script>
-<script src="js/app.js"></script>
 </body>
 </html>
