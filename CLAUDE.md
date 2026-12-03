@@ -10,10 +10,10 @@ Vamsi's personal site: seven static pages in a clean academic layout (a short in
 - One background image, `img/shanshui.webp`, made by `tools/shanshui.py`, fixed to the bottom of the window. Don't add a second. Text keeps its paper-coloured halo so the ink never runs through a letter.
 - No idea lab and no games on the site.
 - Pictures (tiles) only on the home page's Selected work cards, three or four of them. Projects, Research and every other page are text. Each tile is a function in `tools/tiles.py`: chalk on slate, hand-wobbled lines, Hershey single-stroke lettering. Draw new ones there; never paste in a finished image.
-- Copy is professional and plain, first person, sentence case. Project and research summaries are Vamsi's own words: what the problem is and what he did about it, no numbers. Use them as written; don't rewrite them into something that sounds generated. Product names and acronyms keep their case (LaTeX, PyPI, ML).
+- The home intro is Vamsi's own text; change it only when he asks. Other copy is professional and plain, first person, sentence case. Project and research summaries are Vamsi's own words: what the problem is and what he did about it, no numbers. Use them as written; don't rewrite them into something that sounds generated. Product names and acronyms keep their case (LaTeX, PyPI, ML).
 - The research page is set like a publication list (status, title, authors with equal-contribution marks, venue, abstract, role, links). Never state a result or method detail Vamsi has not confirmed.
 - Numbers on the page must be real and checkable. An unknown stays a `<span class="tbd">` until Vamsi supplies it.
-- Do not put an email address on the page until Vamsi says which one. The same goes for a phone number, which never goes on the site.
+- The email on the site is amujuresrivamsi@gmail.com (home links, footer, CV). Never add a phone number.
 - Only use photos Vamsi took or has permission to use. No press photos, no stock, nothing lifted from another site. Strip metadata (location) from any photo before committing it.
 - Keep the credits: {Shan, Shui}* (MIT) in the footer, and both it and the Hershey fonts in `THIRD_PARTY.md`.
 - Keep it accessible: every image has alt text, the skip link stays, links are real links, and the hover lift is off under `prefers-reduced-motion`.
@@ -30,7 +30,7 @@ It serves the folder, opens every page at desktop, laptop and phone sizes, and e
 ## Backlog, one sitting each
 
 1. Fill the placeholders listed in `README.md` as the real numbers and links exist.
-2. CV PDF and email, once Vamsi says which address.
+2. CV PDF.
 3. Writing: first pieces, then swap the home page's "Up soon" line for the newest two or three.
 4. Notes: move the existing notes over.
 5. Shelf backend: send recommendations somewhere Vamsi can approve them before they show.
