@@ -12,7 +12,7 @@
     <a href="https://github.com/samujure/BUDDHI.v0.1.0">BUDDHI</a>.
   links:
     - { label: demo, url: "https://www.youtube.com/watch?v=Hp_F7IELwfE" }
-    - { label: code, url: "https://github.com/samujure/InkTeX" }
+    - { label: code, url: "https://github.com/samujure/BUDDHI.v0.1.0" }
 
 - id: thriftlm
   title: ThriftLM
