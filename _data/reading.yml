@@ -1,4 +1,5 @@
-# Reading threads on the Notes page. Each paper and each connecting note has an id.
+# Reading threads on the Notes page: a title, then papers and connecting notes. No descriptions.
+# Each paper and each connecting note has an id.
 # When _notes/<id>.md exists and isn't "published: false", the title links to it.
 # Every title, author list, year and link here was checked against arXiv.
 
@@ -44,7 +45,6 @@
       description: Longer reasoning traces give us more text to inspect, but do they give us more insight into how a model reaches its decisions?
 
 - title: What do causal interventions actually tell us?
-  description: The difference between finding information inside a model and showing that the model uses it.
   papers:
     - id: meng-2022
       title: Locating and Editing Factual Associations in GPT

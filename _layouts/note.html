@@ -7,8 +7,6 @@ layout: default
   {%- for p in thread.papers -%}{%- if p.id == page.slug -%}{%- assign entry = p -%}{%- endif -%}{%- endfor -%}
   {%- for c in thread.connections -%}{%- if c.id == page.slug -%}{%- assign entry = c -%}{%- endif -%}{%- endfor -%}
 {%- endfor -%}
-{%- for q in site.data.notebook.questions -%}{%- if q.id == page.slug -%}{%- assign entry = q -%}{%- endif -%}{%- endfor -%}
-{%- for x in site.data.notebook.experiments -%}{%- if x.id == page.slug -%}{%- assign entry = x -%}{%- endif -%}{%- endfor -%}
 {%- assign heading = entry.full_title | default: entry.title | default: page.title -%}
 <main id="main" class="page">
   <article class="wrap article">
