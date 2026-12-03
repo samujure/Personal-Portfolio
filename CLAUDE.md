@@ -4,10 +4,10 @@ Vamsi's personal site: seven static pages in a clean academic layout (a short in
 
 ## Rules
 
-- No build step, no framework, no runtime dependencies. One stylesheet, `css/site.css`. The only script is `js/shelf.js`, on the shelf page.
+- No build step, no framework, no runtime dependencies. One stylesheet, `css/site.css`. Two small scripts: `js/landscape.js` on every page and `js/shelf.js` on the shelf page.
 - Every page repeats the same header and footer. When you change one, change all seven.
 - Look and feel: rice-paper background, black ink, Newsreader only, cinnabar (`--accent`) for links. Keep it clean and minimal; no new colours, shadows or animation beyond what is there.
-- One background image, `img/shanshui.webp`, made by `tools/shanshui.py`, fixed to the bottom of the window. Don't add a second. Text keeps its paper-coloured halo so the ink never runs through a letter.
+- One landscape at a time, fixed to the bottom of the window at 40% ink (32% on phones). The pool is hand-picked {Shan, Shui}* seeds in `img/shanshui/`, made by `tools/shanshui.py`; `js/landscape.js` moves to the next one every two days. Only add a seed after looking at it on the page (`?landscape=SEED`), at desktop and phone size. Text keeps its paper-coloured halo so the ink never runs through a letter.
 - No idea lab and no games on the site.
 - Pictures (tiles) only on the home page's Selected work cards, three or four of them. Projects, Research and every other page are text. Each tile is a function in `tools/tiles.py`: chalk on slate, hand-wobbled lines, Hershey single-stroke lettering. Draw new ones there; never paste in a finished image.
 - The home intro is Vamsi's own text; change it only when he asks. Other copy is professional and plain, first person, sentence case. Project and research summaries are Vamsi's own words: what the problem is and what he did about it, no numbers. Use them as written; don't rewrite them into something that sounds generated. Product names and acronyms keep their case (LaTeX, PyPI, ML).

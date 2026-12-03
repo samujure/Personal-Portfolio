@@ -2,7 +2,7 @@
 
 ## {Shan, Shui}*
 
-`img/shanshui.webp` is one frame (seed 2718) of [{Shan, Shui}*](https://github.com/LingDong-/shan-shui-inf) by Lingdong Huang, generated with `tools/shanshui.py` and converted from SVG to WebP. {Shan, Shui}* is used under the MIT License, reproduced here in full:
+The landscapes in `img/shanshui/` are frames of [{Shan, Shui}*](https://github.com/LingDong-/shan-shui-inf) by Lingdong Huang, one per seed (the file name), generated with `tools/shanshui.py` and converted from SVG to WebP. {Shan, Shui}* is used under the MIT License, reproduced here in full:
 
 ```
 MIT License
