@@ -1,6 +1,6 @@
 # vamsi's site
 
-Seven static pages in the layout of [Whang Shih Ee's site](https://whangshihee.com/): a short intro, a few selected pieces of work as cards, then plain lists. Behind every page sits one frame of [{Shan, Shui}\*](https://github.com/LingDong-/shan-shui-inf), and the Selected work cards carry chalk-on-slate pictures. No framework and no build step.
+
 
 ## Run it
 
