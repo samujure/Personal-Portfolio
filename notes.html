@@ -53,10 +53,9 @@ description: Srivamsi Amujure's research notebook. Papers he's reading, connecti
       <p class="thread-desc">{{ site.data.notebook.questions_outro | replace: "I'd love to hear from you", "<a href='mailto:amujuresrivamsi@gmail.com'>I'd love to hear from you</a>" }}</p>
     </section>
 
-    <!-- Experiments and replications: _data/notebook.yml -->
+    <!-- Implementations: _data/notebook.yml (experiments) -->
     <section class="thread">
-      <h2>Experiments and replications</h2>
-      <p class="thread-desc">{{ site.data.notebook.experiments_intro }}</p>
+      <h2>Implementations</h2>
       <ul class="notebook">
         {%- for x in site.data.notebook.experiments %}
         <li>

@@ -27,8 +27,7 @@ questions:
       - What does faithful reasoning mean for a model that processes both images and language?
       - I'm curious whether written explanations accurately reflect the visual information that multimodal models use, and whether existing approaches to studying faithfulness can help us understand the relationship between visual representations, reasoning, and decisions.
 
-experiments_intro: Small experiments, attempts to reproduce existing research, and things that didn't quite work.
-
+# Shown on the Notes page under "Implementations".
 experiments:
   - id: replicating-unfaithful-cot
     title: Replicating unfaithful chain-of-thought explanations
