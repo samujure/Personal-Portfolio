@@ -37,7 +37,6 @@ It builds the site with Jekyll, serves it, opens every page (published notes, es
 
 1. Paper and code links, and the author list, for the research paper once it's public.
 2. CV PDF.
-3. Reading thread 3 (planning): papers, checked against arXiv.
-4. Shelf backend: send recommendations somewhere Vamsi can approve them before they show. Until then it's an email link.
-5. Share card: an Open Graph image.
-6. Custom domain.
+3. Shelf backend: send recommendations somewhere Vamsi can approve them before they show. Until then it's an email link.
+4. Share card: an Open Graph image.
+5. Custom domain.

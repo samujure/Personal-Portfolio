@@ -69,7 +69,3 @@
     - id: knowing-versus-using
       title: Knowing versus using
       description: Does finding information inside a model establish that it uses it?
-
-- title: How do models plan?
-  description: Goal representation, planning, strategic reasoning, and how models understand future consequences.
-  papers: []
