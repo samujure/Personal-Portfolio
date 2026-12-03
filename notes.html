@@ -11,11 +11,17 @@ description: Srivamsi Amujure's research notebook. Papers he's reading, connecti
       <p>My understanding of things will probably change over time.</p>
     </div>
 
+    {%- comment -%} Sections are lettered A, B, C... in order: the reading threads, then open questions, then implementations. {%- endcomment -%}
+    {%- assign letters = "A,B,C,D,E,F,G,H,I,J,K,L" | split: "," %}
+    {%- assign n_threads = site.data.reading | size %}
+
     <!-- Reading threads: _data/reading.yml -->
     {%- for thread in site.data.reading %}
     <section class="thread">
-      <h2>{{ thread.title }}</h2>
+      <h2><span class="letter">{{ letters[forloop.index0] }}.</span> {{ thread.title }}</h2>
+      {%- if thread.description %}
       <p class="thread-desc">{{ thread.description }}</p>
+      {%- endif %}
       {%- if thread.papers.size > 0 or thread.connections.size > 0 %}
       <ul class="notebook">
         {%- for p in thread.papers %}
@@ -38,7 +44,7 @@ description: Srivamsi Amujure's research notebook. Papers he's reading, connecti
 
     <!-- Open questions: _data/notebook.yml -->
     <section class="thread">
-      <h2>Open questions</h2>
+      <h2><span class="letter">{{ letters[n_threads] }}.</span> Open questions</h2>
       <p class="thread-desc">{{ site.data.notebook.questions_intro }}</p>
       <ul class="notebook">
         {%- for q in site.data.notebook.questions %}
@@ -55,7 +61,8 @@ description: Srivamsi Amujure's research notebook. Papers he's reading, connecti
 
     <!-- Implementations: _data/notebook.yml (experiments) -->
     <section class="thread">
-      <h2>Implementations</h2>
+      {%- assign k = n_threads | plus: 1 %}
+      <h2><span class="letter">{{ letters[k] }}.</span> Implementations</h2>
       <ul class="notebook">
         {%- for x in site.data.notebook.experiments %}
         <li>

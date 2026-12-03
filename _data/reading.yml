@@ -3,7 +3,6 @@
 # Every title, author list, year and link here was checked against arXiv.
 
 - title: Can we trust a model's reasoning?
-  description: Exploring faithfulness and monitorability in language models.
   papers:
     - id: turpin-2023
       title: Language Models Don't Always Say What They Think
