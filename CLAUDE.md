@@ -7,14 +7,14 @@ Vamsi's personal site: seven static pages in the layout of [Whang Shih Ee's site
 - No build step, no framework, no runtime dependencies. One stylesheet, `css/site.css`. The only script is `js/shelf.js`, on the shelf page.
 - Every page repeats the same header and footer. When you change one, change all seven.
 - Look and feel: rice-paper background, black ink, Newsreader only, cinnabar (`--accent`) for links. Keep it clean and minimal; no new colours, shadows or animation beyond what is there.
-- One background image, `img/shanshui.webp`, made by `tools/shanshui.py`. Don't add a second.
+- One background image, `img/shanshui.webp`, made by `tools/shanshui.py`, fixed to the bottom of the window. Don't add a second. Text keeps its paper-coloured halo so the ink never runs through a letter.
 - Pictures (tiles) only on the home page's Selected work cards, three or four of them. Projects, Research and every other page are text. Each tile is a function in `tools/tiles.py`: chalk on slate, hand-wobbled lines, Hershey single-stroke lettering. Draw new ones there; never paste in a finished image.
 - Copy is professional and plain, first person, sentence case, like Whang's. Product names and acronyms keep their case (LaTeX, PyPI, ML).
 - The research page is set like a publication list (status, title, authors with equal-contribution marks, venue, abstract, role, links). Never state a result or method detail Vamsi has not confirmed.
 - Numbers on the page must be real and checkable. An unknown stays a `<span class="tbd">` until Vamsi supplies it.
 - Do not put an email address on the page until Vamsi says which one. The same goes for a phone number, which never goes on the site.
 - Only use photos Vamsi took or has permission to use. No press photos, no stock, nothing lifted from another site. Strip metadata (location) from any photo before committing it.
-- Keep the credits: {Shan, Shui}* (MIT) and the Hershey fonts in `THIRD_PARTY.md` and the footer.
+- Keep the credits: {Shan, Shui}* (MIT) in the footer, and both it and the Hershey fonts in `THIRD_PARTY.md`.
 - Keep it accessible: every image has alt text, the skip link stays, links are real links, and the hover lift is off under `prefers-reduced-motion`.
 
 ## Checking a change

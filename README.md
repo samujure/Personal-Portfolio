@@ -42,7 +42,7 @@ Then open http://localhost:8000. Opening `index.html` straight from disk also wo
 Anything in a dashed underline is a placeholder (`<span class="tbd">`):
 
 - Research: co-authors, the main result, paper and code links
-- Projects: Who's the Imposter and the screen assistant need a line each; Gradient Atlas live link
+- Projects: Gradient Atlas live link
 - Notes: the notes themselves
 - CV: the PDF
 
