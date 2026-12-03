@@ -19,7 +19,6 @@ Then open http://localhost:8000. Opening `index.html` straight from disk also wo
 | `notes.html` | Research notes: CoT paper notes, replication logs, InkTeX reproduction notes |
 | `writing.html` | Empty until the first piece is out |
 | `projects.html` | Projects as a dated list, no pictures |
-| `ideas.html` | Idea lab: things started or sketched |
 | `shelf.html` | Books, plus the "recommend one" form |
 | `cv.html` | CV and contact |
 | `css/site.css` | All the styling. Colours and fonts are variables at the top |
@@ -36,7 +35,6 @@ Then open http://localhost:8000. Opening `index.html` straight from disk also wo
 - **Add a piece of writing:** the format is in a comment in `writing.html`. Replace the "Up soon" line on the home page with the newest pieces.
 - **Change the portrait:** replace `img/portrait.jpg` with a square photo you took, about 480 px, with its metadata stripped (`convert in.jpg -auto-orient -strip -resize 480x480^ -gravity center -extent 480x480 img/portrait.jpg`).
 - **Add the CV PDF:** save it as `cv.pdf` and point the CV links at it, or link it from the top of `cv.html`.
-- **Add the email:** the spot is marked with a comment in the home page's link row.
 
 ## Still to fill in
 

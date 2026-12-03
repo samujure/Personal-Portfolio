@@ -138,7 +138,6 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 .entries .org { font-style: italic; color: var(--ink-2); font-size: 1.02rem; margin: 0 0 6px; }
 .entries p { margin: 0 0 6px; color: var(--ink-2); font-size: 1.02rem; max-width: 68ch; }
 .entries .more-links { margin-top: 6px; font-size: 1rem; display: flex; flex-wrap: wrap; gap: 4px 16px; }
-.entries.plain li { grid-template-columns: minmax(0, 1fr); }
 
 /* a paper, set like a publication list */
 .paper .status { font-style: italic; color: var(--muted); margin: 0 0 4px; }
