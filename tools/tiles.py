@@ -299,7 +299,7 @@ def tile_inktex():
     t.text("0^1", x + 22, 228, 26, w=2.8)
     t.text("x^2 \\, dx", 532, 266, 26, w=2.8)
     t.text("LaTeX", 764, 318, 18, anchor="end", op=0.6, w=2.0)
-    t.dim(512, 370, 764, 370, "72 symbol classes", size=18)
+    t.dim(512, 370, 764, 370, "symbols + layout", size=18)
     t.text("runs in the browser", 764, 470, 18, anchor="end", op=0.6, w=2.0)
     return t
 

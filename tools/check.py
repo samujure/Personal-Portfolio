@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "tools" / "shots"
-PAGES = ["index.html", "research.html", "projects.html", "writing.html", "notes.html", "shelf.html", "cv.html"]
+PAGES = ["index.html", "research.html", "notes.html", "writing.html", "projects.html", "ideas.html", "shelf.html", "cv.html"]
 SIZES = {"desktop": (1440, 900), "laptop": (1100, 760), "phone": (390, 844)}
 FONT_HOSTS = ("fonts.googleapis.com", "fonts.gstatic.com")  # offline runs fall back to system fonts; not an error
 

@@ -1,15 +1,15 @@
 # Working on this site
 
-Vamsi's personal site: seven static pages in a clean academic layout (a short intro beside a portrait, three or four Selected work cards, then plain dated lists), with one Shan Shui landscape fixed behind everything and chalk-on-slate pictures on the Selected work cards. Read `README.md` first for the file map.
+Vamsi's personal site: eight static pages in a clean academic layout (a short intro beside a portrait, three or four Selected work cards, then plain dated lists), with one Shan Shui landscape fixed behind everything and chalk-on-slate pictures on the Selected work cards. Read `README.md` first for the file map.
 
 ## Rules
 
 - No build step, no framework, no runtime dependencies. One stylesheet, `css/site.css`. The only script is `js/shelf.js`, on the shelf page.
-- Every page repeats the same header and footer. When you change one, change all seven.
+- Every page repeats the same header and footer. When you change one, change all eight.
 - Look and feel: rice-paper background, black ink, Newsreader only, cinnabar (`--accent`) for links. Keep it clean and minimal; no new colours, shadows or animation beyond what is there.
 - One background image, `img/shanshui.webp`, made by `tools/shanshui.py`, fixed to the bottom of the window. Don't add a second. Text keeps its paper-coloured halo so the ink never runs through a letter.
 - Pictures (tiles) only on the home page's Selected work cards, three or four of them. Projects, Research and every other page are text. Each tile is a function in `tools/tiles.py`: chalk on slate, hand-wobbled lines, Hershey single-stroke lettering. Draw new ones there; never paste in a finished image.
-- Copy is professional and plain, first person, sentence case. Product names and acronyms keep their case (LaTeX, PyPI, ML).
+- Copy is professional and plain, first person, sentence case. Project and research summaries are Vamsi's own words: what the problem is and what he did about it, no numbers. Use them as written; don't rewrite them into something that sounds generated. Product names and acronyms keep their case (LaTeX, PyPI, ML).
 - The research page is set like a publication list (status, title, authors with equal-contribution marks, venue, abstract, role, links). Never state a result or method detail Vamsi has not confirmed.
 - Numbers on the page must be real and checkable. An unknown stays a `<span class="tbd">` until Vamsi supplies it.
 - Do not put an email address on the page until Vamsi says which one. The same goes for a phone number, which never goes on the site.

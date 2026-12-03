@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research — Srivamsi Amujure</title>
-<meta name="description" content="Research by Srivamsi Amujure: whether chain of thought causally affects language model behavior.">
+<meta name="description" content="Research by Srivamsi Amujure on whether chain of thought causally affects language model behavior.">
 <meta property="og:title" content="Research — Srivamsi Amujure">
-<meta property="og:description" content="Research by Srivamsi Amujure: whether chain of thought causally affects language model behavior.">
+<meta property="og:description" content="Research by Srivamsi Amujure on whether chain of thought causally affects language model behavior.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,9 +21,10 @@
     <nav class="nav" aria-label="Site">
       <a href="index.html">Home</a>
       <a href="research.html" aria-current="page">Research</a>
-      <a href="projects.html">Projects</a>
-      <a href="writing.html">Writing</a>
       <a href="notes.html">Notes</a>
+      <a href="writing.html">Writing</a>
+      <a href="projects.html">Projects</a>
+      <a href="ideas.html">Idea lab</a>
       <a href="shelf.html">Shelf</a>
       <a href="cv.html">CV</a>
     </nav>
@@ -45,14 +46,12 @@
             <p class="status">In preparation</p>
             <h3>Does Chain-of-Thought Causally Affect Model Behavior?</h3>
             <p class="authors"><b>Srivamsi Amujure</b>*, <span class="tbd">co-authors</span>
-              <small>*Equal contribution. Work done at Algoverse, advised by Darpan Aswal (Université Grenoble Alpes).</small></p>
-            <p class="venue">Planned submission: an EACL 2027 workshop (non-archival).</p>
-            <p>Language models often write out a chain of thought before they answer. We ask whether that chain of thought causally shapes the final answer, or is produced alongside it without driving it. We intervene on the reasoning across several models and measure whether, and by how much, the answer changes.</p>
+              <small>*Equal contribution. Algoverse, mentored by Darpan Aswal (Université Grenoble Alpes).</small></p>
+            <p class="venue">EACL 2027 workshop, in preparation.</p>
+            <p>Reading a model's reasoning is only a useful safety check if that reasoning actually drives the answer. We test this on instruct and reasoning models by separating three questions: is the answer readable before reasoning starts, does the model use its reasoning, and does it need it. We use paired questions that expose a model's answer biases.</p>
             <dl class="facts">
               <dt>My role</dt>
-              <dd>Co-first author. The research question came from the student team. I reproduced implicit post-hoc rationalization (IPHR) on Llama-3.2-3B-Instruct, Gemma-2-9B-it, Qwen3-4B-Thinking-2507 and DeepSeek-R1-Distill-Llama-8B over 7,400 comparative questions, ran logit-lens readouts and CoT versus no-CoT baselines, and ran causal tracing over the chain of thought on all four models.</dd>
-              <dt>Result</dt>
-              <dd><span class="tbd">main finding, one sentence, plus the figure</span></dd>
+              <dd>Co-first author.</dd>
               <dt>Links</dt>
               <dd><span class="tbd">paper</span> <span class="tbd">code</span></dd>
             </dl>
@@ -62,16 +61,11 @@
     </div>
 
     <div class="group">
-      <h2>Interests</h2>
-      <p>What I want to work on next, roughly in order.</p>
+      <h2>Research interests</h2>
       <ul class="tags">
-        <li>Chain-of-thought faithfulness</li>
-        <li>Interpretability</li>
-        <li>AI safety</li>
-        <li>World models</li>
-        <li>Vision-language models</li>
-        <li>Robotics and embodied AI</li>
-        <li>Video generation</li>
+        <li>CoT faithfulness</li>
+        <li>Mechanistic interpretability</li>
+        <li>Extending causal analysis to vision-language models</li>
       </ul>
     </div>
   </div>
