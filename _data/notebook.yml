@@ -1,7 +1,7 @@
 # The rest of the Notes page. Same rule as reading.yml: an entry's title links to
 # _notes/<id>.md once that file exists and isn't "published: false".
 
-questions_intro: These are ideas I'd like to explore further. Some might turn into actual research projects; others might not survive a closer look at the literature.
+questions_intro: These are ideas I'd like to explore further.
 questions_outro: If you're working on something related to any of these questions, I'd love to hear from you.
 
 questions:
@@ -27,8 +27,7 @@ questions:
       - What does faithful reasoning mean for a model that processes both images and language?
       - I'm curious whether written explanations accurately reflect the visual information that multimodal models use, and whether existing approaches to studying faithfulness can help us understand the relationship between visual representations, reasoning, and decisions.
 
-experiments_intro: Small experiments, attempts to reproduce existing research, and things that didn't quite work.
-
+# Shown on the Notes page under "Implementations".
 experiments:
   - id: replicating-unfaithful-cot
     title: Replicating unfaithful chain-of-thought explanations

@@ -8,13 +8,13 @@ Vamsi's personal site: seven pages in a clean academic layout (a short intro bes
 - One stylesheet, `css/site.css`. One script on every page, `js/landscape.js`; KaTeX loads only on pages with `math: true`. No other runtime dependencies.
 - The header, menu and footer live once, in `_layouts/default.html` and `_data/nav.yml`.
 - Lists come from `_data/`: reading threads, open questions and experiments (`reading.yml`, `notebook.yml`), essays (`writing.yml`), projects, books. A title links to its page only when the matching `_notes/`, `_essays/` or `_projects/` file exists and isn't `published: false`. Never publish an empty page.
-- Notes and Writing have no status labels, badges, numbering, topic tags or cards. An entry is a title, authors and year where relevant, a line, and links. Dates only on published essays. "Preprint in preparation" stays on the research paper.
+- Notes and Writing have no status labels, badges, numbered entries, topic tags or cards. The notebook's sections are numbered I, II, III… automatically. An entry is a title, authors and year where relevant, a line, and links. Dates only on published essays. "Preprint in preparation" stays on the research paper.
 - Look and feel: rice-paper background, black ink, Newsreader only, cinnabar (`--accent`) for links. Keep it clean and minimal; no new colours, shadows or animation beyond what is there.
 - One landscape at a time, fixed to the bottom of the window at 40% ink (32% on phones). The pool is hand-picked {Shan, Shui}* seeds in `img/shanshui/`, made by `tools/shanshui.py`; `js/landscape.js` moves to the next one every two days. Only add a seed after looking at it on the page (`?landscape=SEED`), at desktop and phone size. Text keeps its paper-coloured halo so the ink never runs through a letter.
 - No idea lab and no games on the site.
 - Pictures (tiles) only on the home page's Selected work cards, three or four of them. Projects, Research and every other page are text. Each tile is a function in `tools/tiles.py`: chalk on slate, hand-wobbled lines, Hershey single-stroke lettering. Draw new ones there; never paste in a finished image.
 - The home intro is Vamsi's own text; change it only when he asks. Other copy is professional and plain, first person, sentence case. Project and research summaries are Vamsi's own words: what the problem is and what he did about it, no numbers. Use them as written; don't rewrite them into something that sounds generated. Product names and acronyms keep their case (LaTeX, PyPI, ML).
-- The research page is set like a publication list (status, title, affiliation, abstract, role, links). Hide the author list and paper/code links until they exist. Never state a result or method detail Vamsi has not confirmed, and nothing confidential from the collaborative paper.
+- The research page is set like a publication list (status, title, affiliation, abstract, links). Hide the author list and paper/code links until they exist. Never state a result or method detail Vamsi has not confirmed, and nothing confidential from the collaborative paper.
 - Paper titles, authors, years and links in `_data/reading.yml` are checked against arXiv. Check any new one the same way.
 - Don't write notes, essays or results on Vamsi's behalf. Drafts hold section headings only.
 - Numbers on the page must be real and checkable. Leave out anything unknown rather than showing a placeholder.
@@ -37,7 +37,6 @@ It builds the site with Jekyll, serves it, opens every page (published notes, es
 
 1. Paper and code links, and the author list, for the research paper once it's public.
 2. CV PDF.
-3. Reading thread 3 (planning): papers, checked against arXiv.
-4. Shelf backend: send recommendations somewhere Vamsi can approve them before they show. Until then it's an email link.
-5. Share card: an Open Graph image.
-6. Custom domain.
+3. Shelf backend: send recommendations somewhere Vamsi can approve them before they show. Until then it's an email link.
+4. Share card: an Open Graph image.
+5. Custom domain.

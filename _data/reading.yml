@@ -3,7 +3,6 @@
 # Every title, author list, year and link here was checked against arXiv.
 
 - title: Can we trust a model's reasoning?
-  description: Exploring faithfulness and monitorability in language models.
   papers:
     - id: turpin-2023
       title: Language Models Don't Always Say What They Think
@@ -69,7 +68,3 @@
     - id: knowing-versus-using
       title: Knowing versus using
       description: Does finding information inside a model establish that it uses it?
-
-- title: How do models plan?
-  description: Goal representation, planning, strategic reasoning, and how models understand future consequences.
-  papers: []
