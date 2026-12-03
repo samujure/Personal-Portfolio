@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Srivamsi Amujure</title>
+<meta name="description" content="Research by Srivamsi Amujure: whether chain of thought causally affects language model behavior.">
+<meta property="og:title" content="Research — Srivamsi Amujure">
+<meta property="og:description" content="Research by Srivamsi Amujure: whether chain of thought causally affects language model behavior.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Srivamsi Amujure</a>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="writing.html">Writing</a>
+      <a href="notes.html">Notes</a>
+      <a href="shelf.html">Shelf</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+<hr class="rule">
+
+<main id="main" class="page">
+  <div class="wrap">
+    <h1>Research</h1>
+    <p class="intro">Interpretability, mostly. Whether the reasoning a model writes down is the reasoning it uses.</p>
+
+    <div class="group">
+      <h2>Papers</h2>
+      <ul class="entries">
+        <li id="cot">
+          <span class="when">2026</span>
+          <div class="paper">
+            <p class="status">In preparation</p>
+            <h3>Does Chain-of-Thought Causally Affect Model Behavior?</h3>
+            <p class="authors"><b>Srivamsi Amujure</b>*, <span class="tbd">co-authors</span>
+              <small>*Equal contribution. Work done at Algoverse, advised by Darpan Aswal (Université Grenoble Alpes).</small></p>
+            <p class="venue">Planned submission: an EACL 2027 workshop (non-archival).</p>
+            <p>Language models often write out a chain of thought before they answer. We ask whether that chain of thought causally shapes the final answer, or is produced alongside it without driving it. We intervene on the reasoning across several models and measure whether, and by how much, the answer changes.</p>
+            <dl class="facts">
+              <dt>My role</dt>
+              <dd>Co-first author. The research question came from the student team. I reproduced implicit post-hoc rationalization (IPHR) on Llama-3.2-3B-Instruct, Gemma-2-9B-it, Qwen3-4B-Thinking-2507 and DeepSeek-R1-Distill-Llama-8B over 7,400 comparative questions, ran logit-lens readouts and CoT versus no-CoT baselines, and ran causal tracing over the chain of thought on all four models.</dd>
+              <dt>Result</dt>
+              <dd><span class="tbd">main finding, one sentence, plus the figure</span></dd>
+              <dt>Links</dt>
+              <dd><span class="tbd">paper</span> <span class="tbd">code</span></dd>
+            </dl>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <h2>Interests</h2>
+      <p>What I want to work on next, roughly in order.</p>
+      <ul class="tags">
+        <li>Chain-of-thought faithfulness</li>
+        <li>Interpretability</li>
+        <li>AI safety</li>
+        <li>World models</li>
+        <li>Vision-language models</li>
+        <li>Robotics and embodied AI</li>
+        <li>Video generation</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Srivamsi Amujure · UC San Diego · <a href="https://github.com/samujure">github.com/samujure</a></span>
+    <span>Landscape: <a href="https://github.com/LingDong-/shan-shui-inf">{Shan, Shui}*</a> by Lingdong Huang</span>
+  </div>
+</footer>
+</body>
+</html>

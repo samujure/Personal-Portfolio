@@ -1,19 +1,21 @@
 # Working on this site
 
-Vamsi's personal site: one static page where every picture is drawn live in the browser by a hill climber (`js/prim.js`). Read `README.md` first for the file map and the picture attributes.
+Vamsi's personal site: seven static pages in the layout of [Whang Shih Ee's site](https://whangshihee.com/), with one Shan Shui landscape fixed behind everything and chalk-on-slate pictures on the Selected work cards. Read `README.md` first for the file map.
 
 ## Rules
 
-- No build step, no framework, no runtime dependencies. One stylesheet and three script tags, loaded in this order: `prim.js`, `art.js`, `app.js`.
-- One typeface, Bricolage Grotesque. Type is black or white only. Colour belongs to the spreads, and the tokens are at the top of `css/site.css`.
-- Copy is lowercase, dry, first person, short sentences. No slogans and nothing a careers page would say. Product names and acronyms keep their case (LaTeX, PyPI, ML).
-- The research section is the exception: sentence case, no jokes, no quips on its picture. Set papers like a publication list (status, title, authors with equal-contribution marks, venue, abstract, role, links). Never state a result or method detail Vamsi has not confirmed.
-- Pictures are drawn, never pasted. To add one, write a painter in `js/art.js` or point `data-photo` at a file in `img/`. Do not add a finished image of a picture.
-- Only use photos Vamsi took or has permission to use. No press photos, no stock, nothing lifted from another site. One exception, Vamsi's call: the hero copies a UC San Diego photo of Tim Hawkinson's *Bear*, credited in the footer and kept small (640px). Keep the credit with it.
-- `js/prim.js` is a port of Primitive (MIT). Keep its notice at the top of the file. The single deliberate difference from the original is marked in the `Model` constructor; say so if you add another.
+- No build step, no framework, no runtime dependencies. One stylesheet, `css/site.css`. The only script is `js/shelf.js`, on the shelf page.
+- Every page repeats the same header and footer. When you change one, change all seven.
+- Look and feel: rice-paper background, black ink, Newsreader only, cinnabar (`--accent`) for links. Keep it clean and minimal; no new colours, shadows or animation beyond what is there.
+- One background image, `img/shanshui.webp`, made by `tools/shanshui.py`. Don't add a second.
+- Pictures (tiles) only on the home page's Selected work cards, three or four of them. Projects, Research and every other page are text. Each tile is a function in `tools/tiles.py`: chalk on slate, hand-wobbled lines, Hershey single-stroke lettering. Draw new ones there; never paste in a finished image.
+- Copy is professional and plain, first person, sentence case, like Whang's. Product names and acronyms keep their case (LaTeX, PyPI, ML).
+- The research page is set like a publication list (status, title, authors with equal-contribution marks, venue, abstract, role, links). Never state a result or method detail Vamsi has not confirmed.
 - Numbers on the page must be real and checkable. An unknown stays a `<span class="tbd">` until Vamsi supplies it.
-- Do not put an email address on the page until Vamsi says which one.
-- Keep it accessible: every canvas has `role="img"` and an `aria-label`, controls are real buttons and inputs, and `prefers-reduced-motion` shows finished pictures instead of drawing them.
+- Do not put an email address on the page until Vamsi says which one. The same goes for a phone number, which never goes on the site.
+- Only use photos Vamsi took or has permission to use. No press photos, no stock, nothing lifted from another site.
+- Keep the credits: {Shan, Shui}* (MIT) and the Hershey fonts in `THIRD_PARTY.md` and the footer.
+- Keep it accessible: every image has alt text, the skip link stays, links are real links, and the hover lift is off under `prefers-reduced-motion`.
 
 ## Checking a change
 
@@ -22,23 +24,15 @@ pip install playwright && playwright install chromium
 python3 tools/check.py
 ```
 
-It serves the folder, opens the page at desktop, laptop and phone sizes with `?rate=4000` (which makes every picture finish in a second or two), prints each picture's readout and exits non-zero on a page error. Then open `tools/shots/*.png` and look: a page can be error-free and still look wrong.
-
-## How the page is put together
-
-- `.spread` is a two-column section: a picture (`figure.art`) and a text column (`.txt`). `.flip` puts the picture on the right. `--bg` and `--fg` on the section set its colours.
-- `.band` is a full-width black statement. `.pair` is two half-width articles side by side. `.now` is the three-column closing section.
-- Under 880px wide everything becomes one column and pictures become squares.
-- In `js/app.js`, each `figure.art` gets a `Piece`. A piece builds a small target (192px on the long side, 256px for photos), runs `Prim.Model` on it, and draws each accepted shape as a vector on a large canvas. Pictures only work while they are on screen, and all visible pictures share about 9ms of work per frame.
-- A figure with `data-video` gets a demo: when its drawing finishes the canvas nudges once (never on a loop), a "▶ demo" button joins the readout tag, and mouse hover or the button fades the video in. Videos are muted, looping, `preload="none"` until the drawing is done, and never autoplay under reduced motion.
-- The hero has extra controls: the shape picker, the shape-count slider, and "use your own photo", which never uploads anything.
+It serves the folder, opens every page at desktop, laptop and phone sizes, and exits non-zero on a script error, a console error, an image that doesn't load, a broken link inside the site, or a page wider than the window. Then open `tools/shots/*.png` and look: a page can be error-free and still look wrong. The landscape is fixed to the window, so in a full-page screenshot it shows up once, near the top.
 
 ## Backlog, one sitting each
 
 1. Fill the placeholders listed in `README.md` as the real numbers and links exist.
-2. Hero photo: follow "Put your own photo in the hero" in `README.md`.
-3. Shelf backend: send recommendations somewhere Vamsi can approve them before they show (a form service, or a small worker with a key-value store). Until then the form saves in the visitor's browser only, and the page says so.
-4. Name That LLM, after January 13: a write-up section, plus a "guess which model wrote this" game.
-5. Deploy: GitHub Pages from `main`, then a custom domain.
-6. Share card and favicon: an Open Graph image and icons, drawn with the same engine.
-7. Move the hill climber into a Web Worker so scrolling never competes with drawing.
+2. Portrait: a photo beside the intro, as on Whang's home page, once Vamsi has one he took.
+3. CV PDF and email, once Vamsi says which address.
+4. Writing: first pieces, then swap the home page's "Up soon" line for the newest two or three.
+5. Notes: move the existing notes over.
+6. Shelf backend: send recommendations somewhere Vamsi can approve them before they show.
+7. Share card: an Open Graph image.
+8. Custom domain.

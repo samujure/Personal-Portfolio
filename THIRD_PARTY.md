@@ -1,11 +1,13 @@
 # Third-party notices
 
-## Primitive
+## {Shan, Shui}*
 
-`js/prim.js` is a JavaScript port of the core of [Primitive](https://github.com/fogleman/primitive) by Michael Fogleman, ported from commit `0373c216458be1c4b40655b796a3aefedf8b7d23`. Primitive is used under the MIT License, reproduced here in full:
+`img/shanshui.webp` is one frame (seed 2718) of [{Shan, Shui}*](https://github.com/LingDong-/shan-shui-inf) by Lingdong Huang, generated with `tools/shanshui.py` and converted from SVG to WebP. {Shan, Shui}* is used under the MIT License, reproduced here in full:
 
 ```
-Copyright (C) 2016 Michael Fogleman
+MIT License
+
+Copyright (c) 2018 Lingdong Huang
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -26,6 +28,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Bricolage Grotesque
+## Hershey fonts
 
-The typeface is Bricolage Grotesque, loaded from Google Fonts at run time and not included in this repository. It is licensed under the SIL Open Font License 1.1.
+The lettering in `img/tiles/*.svg` is drawn from the Hershey fonts, read at build time through the `Hershey-Fonts` Python package. Acknowledgements, as the Hershey font distribution asks:
+
+- The Hershey Fonts were originally created by Dr. A. V. Hershey while working at the U. S. National Bureau of Standards.
+- The format of the Font data in this distribution was originally created by James Hurt, Cognition, Inc., 900 Technology Park Drive, Billerica, MA 01821.
+
+## Newsreader
+
+The typeface is Newsreader, loaded from Google Fonts at run time and not included in this repository. It is licensed under the SIL Open Font License 1.1.
