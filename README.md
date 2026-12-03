@@ -57,5 +57,4 @@ GitHub Pages serves the repo as it is: Settings, Pages, "Deploy from a branch", 
 - Background: one frame of [{Shan, Shui}\*](https://github.com/LingDong-/shan-shui-inf) by Lingdong Huang, MIT License, generated with seed 2718. Notice in `THIRD_PARTY.md`.
 - Chalk lettering: the Hershey fonts, via the `Hershey-Fonts` Python package, at build time only. Acknowledgement in `THIRD_PARTY.md`.
 - Typeface: Newsreader, loaded from Google Fonts (SIL Open Font License).
-- Layout modelled on [Whang Shih Ee's site](https://whangshihee.com/). No text or images were taken from it.
 - Everything else, code and writing, is Vamsi's. No licence has been chosen for it yet.
