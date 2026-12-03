@@ -1,0 +1,25 @@
+# The Shelf page. Each book has a title and author; two fields are optional:
+#   note:      a line or two of your own: an idea you liked, or why you'd recommend it (not a summary)
+#   category:  one of Philosophy, Ancient literature and history, Fiction and fantasy,
+#              Mathematics and computer science, Comics, Other
+
+reading:
+  - { title: The Art of War, by: Sun Tzu }
+  - { title: The Mahabharata, by: trans. Bibek Debroy }
+
+finished:
+  - { title: The Odyssey, by: Homer }
+  - { title: The Aeneid, by: Virgil }
+  - { title: Histories, by: Herodotus }
+  - { title: Clouds, by: Aristophanes }
+  - { title: The War with Catiline, by: Sallust }
+  - { title: The Travels of Sir John Mandeville, by: anonymous }
+  - { title: An Introduction to Statistical Learning, by: "James, Witten, Hastie and Tibshirani" }
+  - { title: Mathematics for Machine Learning, by: "Deisenroth, Faisal and Ong" }
+
+next:
+  - { title: Dune, by: Frank Herbert }
+  - { title: "Gödel, Escher, Bach", by: Douglas Hofstadter }
+  - { title: The Dream Machine, by: M. Mitchell Waldrop }
+  - { title: Masters of Doom, by: David Kushner }
+  - { title: Leonardo da Vinci, by: Walter Isaacson }

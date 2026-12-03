@@ -51,7 +51,6 @@ body::before {
 main { flex: 1; }
 /* a soft halo of paper around the text, so the ink behind never runs through a letter */
 main, .site-header, .site-footer { text-shadow: 0 0 2px var(--paper), 0 0 6px var(--paper), 0 0 12px var(--paper); }
-.rec input, .rec button { text-shadow: none; }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
@@ -158,26 +157,66 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
 .tags li { border: 1px solid var(--rule); border-radius: 999px; padding: 2px 12px; color: var(--ink-2); font-size: 1rem; background: rgba(244, 240, 230, 0.7); }
 
+/* ---- research interests ---- */
+.interests { margin: 0 0 16px; max-width: 70ch; }
+.interests dt { font-weight: 500; color: var(--ink); margin-top: 14px; }
+.interests dt:first-child { margin-top: 0; }
+.interests dd { margin: 2px 0 0; color: var(--ink-2); }
+
+/* ---- notebook and writing lists: title, byline, a line; no cards, no labels ---- */
+.page .intro p { margin: 0 0 10px; }
+.thread { margin: 0 0 48px; }
+.thread h2 { font-weight: 500; font-size: 1.45rem; margin: 0 0 6px; }
+.thread-desc { color: var(--ink-2); font-style: italic; max-width: 66ch; margin: 0 0 14px; }
+.notebook { list-style: none; margin: 0 0 14px; padding: 0; max-width: 70ch; }
+.notebook li { padding: 12px 0; border-top: 1px solid var(--rule); }
+.notebook li:last-child { border-bottom: 1px solid var(--rule); }
+.notebook h3 { font-weight: 500; font-size: 1.15rem; line-height: 1.3; margin: 0 0 3px; color: var(--ink); }
+.notebook h3 a { color: var(--ink); border-bottom: 1px solid var(--rule); }
+.notebook h3 a:hover { color: var(--accent-hover); border-color: var(--accent-hover); text-decoration: none; }
+.notebook p { margin: 0 0 6px; color: var(--ink-2); font-size: 1.02rem; }
+.notebook li.connection h3 { font-style: italic; }
+.byline { font-size: 0.98rem; color: var(--muted); margin: 0 0 4px; }
+.notebook .byline { margin: 0 0 4px; }
+.section > .wrap > p.note-plain { margin: 0; color: var(--ink-2); font-size: 1.05rem; max-width: 70ch; }
+
+/* ---- a single note, essay or project write-up ---- */
+.article { max-width: 760px; }
+.article .back { margin: 0 0 18px; font-style: italic; font-size: 1rem; }
+.article .back a { color: var(--ink-2); }
+.article .back a::before { content: "← "; }
+.article h1 { margin-bottom: 8px; line-height: 1.2; text-wrap: balance; }
+.article .byline { margin-bottom: 28px; }
+.prose { font-size: 1.1rem; line-height: 1.65; }
+.prose p, .prose ul, .prose ol, .prose dl, .prose table, .prose pre, .prose blockquote, .prose figure { margin: 0 0 18px; }
+.prose h2 { font-weight: 500; font-size: 1.5rem; margin: 36px 0 10px; }
+.prose h3 { font-weight: 500; font-size: 1.2rem; margin: 26px 0 8px; }
+.prose li { margin: 0 0 6px; }
+.prose blockquote { margin-left: 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--rule); color: var(--ink-2); font-style: italic; }
+.prose img { max-width: 100%; height: auto; border-radius: 4px; }
+.prose figure { margin-left: 0; margin-right: 0; }
+.prose figcaption { font-size: 0.95rem; color: var(--muted); font-style: italic; margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
+.prose table { border-collapse: collapse; font-size: 1rem; display: block; overflow-x: auto; }
+.prose th, .prose td { border-bottom: 1px solid var(--rule); padding: 6px 12px 6px 0; text-align: left; vertical-align: top; }
+.prose code { font-family: var(--mono); font-size: 0.88em; background: rgba(29, 27, 24, 0.06); padding: 1px 4px; border-radius: 3px; text-shadow: none; }
+.prose pre { font-family: var(--mono); font-size: 0.9rem; line-height: 1.5; background: rgba(29, 27, 24, 0.05); border: 1px solid var(--rule); border-radius: 4px; padding: 12px 14px; overflow-x: auto; text-shadow: none; }
+.prose pre code { background: none; padding: 0; font-size: inherit; }
+.prose .footnotes { font-size: 0.95rem; color: var(--ink-2); border-top: 1px solid var(--rule); margin-top: 36px; padding-top: 12px; }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+/* code highlighting in ink only: comments quiet, keywords and names a little heavier */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp { color: var(--muted); font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kc, .highlight .ow { font-weight: 600; color: var(--ink); }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sd, .highlight .sb { color: var(--ink-2); }
+.highlight .nf, .highlight .nc, .highlight .fm { color: var(--accent); }
+.highlight .mi, .highlight .mf, .highlight .mh { color: var(--ink-2); }
+
 /* ---- shelf ---- */
 .books { list-style: none; margin: 0; padding: 0; }
 .books li { padding: 9px 0; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .books li:last-child { border-bottom: 1px solid var(--rule); }
 .books .by { font-style: italic; color: var(--muted); }
-.rec { display: grid; gap: 12px; max-width: 560px; }
-.rec label { display: grid; gap: 4px; font-size: 1rem; color: var(--ink-2); }
-.rec input {
-  font: inherit; font-size: 1rem; color: var(--ink); background: rgba(255, 255, 255, 0.55);
-  border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px;
-}
-.rec button {
-  justify-self: start; font: inherit; font-size: 1rem; cursor: pointer;
-  color: var(--paper); background: var(--ink); border: 0; border-radius: 4px; padding: 8px 16px;
-}
-.rec button:hover { background: var(--accent); }
-.rec small { color: var(--muted); font-size: 0.95rem; }
-.pile { list-style: none; margin: 8px 0 0; padding: 0; }
-.pile li { padding: 8px 0; border-top: 1px solid var(--rule); color: var(--ink-2); }
-
+.books .book-note { display: block; color: var(--ink-2); font-size: 0.98rem; margin-top: 2px; max-width: 60ch; }
 /* ---- CV ---- */
 .cv-skills { margin: 0; display: grid; grid-template-columns: 150px 1fr; gap: 8px 18px; }
 .cv-skills dt { font-style: italic; color: var(--muted); }

@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- assign entry = site.data.writing | where: "id", page.slug | first -%}
+{%- assign heading = entry.title | default: page.title -%}
+<main id="main" class="page">
+  <article class="wrap article">
+    <p class="back"><a href="{{ '/writing.html' | relative_url }}">Writing</a></p>
+    <h1>{{ heading }}</h1>
+    <p class="byline">{{ page.date | date: "%-d %B %Y" }}</p>
+    <div class="prose">
+{{ content }}
+    </div>
+  </article>
+</main>

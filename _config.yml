@@ -1,0 +1,45 @@
+# GitHub Pages builds this site with Jekyll on every push to main. Nothing to run locally.
+title: Srivamsi Amujure
+description: Srivamsi (Vamsi) Amujure, Math-CS at UC San Diego. Interpretability research at Algoverse.
+url: https://samujure.github.io
+baseurl: /Personal-Portfolio
+email: amujuresrivamsi@gmail.com
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax        # $$...$$ becomes \(...\) or \[...\]; KaTeX renders it on pages with math: true
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+# Notes, essays and project write-ups are Markdown files in these folders.
+# A file with "published: false" stays private: it doesn't get a page, and the
+# notebook, writing or projects list shows its title without a link.
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
+  essays:
+    output: true
+    permalink: /writing/:name/
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "", type: notes }
+    values: { layout: note }
+  - scope: { path: "", type: essays }
+    values: { layout: essay }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - THIRD_PARTY.md
+  - img/README.md
+  - tools
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,8 @@
+# The menu on every page. "collection" marks the item as current on that collection's pages too.
+- { label: Home, url: /index.html }
+- { label: Research, url: /research.html }
+- { label: Notes, url: /notes.html, collection: notes }
+- { label: Writing, url: /writing.html, collection: essays }
+- { label: Projects, url: /projects.html, collection: projects }
+- { label: Shelf, url: /shelf.html }
+- { label: CV, url: /cv.html }

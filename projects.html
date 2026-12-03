@@ -1,101 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects — Srivamsi Amujure</title>
-<meta name="description" content="Projects by Srivamsi Amujure: InkTeX, ThriftLM, the Doomsday Model, GradientAtlas and this site.">
-<meta property="og:title" content="Projects — Srivamsi Amujure">
-<meta property="og:description" content="Projects by Srivamsi Amujure: InkTeX, ThriftLM, the Doomsday Model, GradientAtlas and this site.">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<script src="js/landscape.js"></script>
-<link rel="stylesheet" href="css/site.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Srivamsi Amujure</a>
-    <nav class="nav" aria-label="Site">
-      <a href="index.html">Home</a>
-      <a href="research.html">Research</a>
-      <a href="notes.html">Notes</a>
-      <a href="writing.html">Writing</a>
-      <a href="projects.html" aria-current="page">Projects</a>
-      <a href="shelf.html">Shelf</a>
-      <a href="cv.html">CV</a>
-    </nav>
-  </div>
-</header>
-<hr class="rule">
-
+---
+layout: default
+title: Projects
+description: Projects by Srivamsi Amujure. InkTeX, ThriftLM, the Doomsday Model, GradientAtlas and this site.
+---
 <main id="main" class="page">
   <div class="wrap">
     <h1>Projects</h1>
     <p class="intro">Things I've built or am building.</p>
 
+    <!-- _data/projects.yml; a title links to its write-up once _projects/<id>.md is published -->
     <ul class="entries">
-      <li id="inktex">
-        <span class="when">2026 – present</span>
+      {%- for p in site.data.projects %}
+      <li id="{{ p.id }}">
+        <span class="when">{{ p.when }}</span>
         <div>
-          <h3>InkTeX</h3>
-          <p class="org">PyTorch, ONNX, JavaScript</p>
-          <p>Writing math by hand is faster than typing LaTeX, but getting it into a document is tedious. InkTeX recognises handwritten math in real time, both the symbols and how they're laid out on the page, and converts it to LaTeX, running entirely in the browser. It's growing into a handwriting-first LaTeX editor. Successor to <a href="https://github.com/samujure/BUDDHI.v0.1.0">BUDDHI</a>.</p>
-          <p class="more-links"><a href="https://github.com/samujure/InkTeX">code</a></p>
+          <h3>{% include entry-title.html collection="projects" id=p.id title=p.title %}</h3>
+          <p class="org">{{ p.stack }}</p>
+          <p>{{ p.summary }}</p>
+          <p class="more-links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% unless forloop.last %} {% endunless %}{% endfor %}</p>
         </div>
       </li>
-      <li id="thriftlm">
-        <span class="when">2024 – present</span>
-        <div>
-          <h3>ThriftLM</h3>
-          <p class="org">Python, Redis, Supabase pgvector</p>
-          <p>Agent workflows keep paying an LLM to re-plan tasks they've already solved. ThriftLM caches reusable plans instead of query–response pairs, recognises when a new task matches a cached plan, and checks the plan still fits before skipping the planner. Open source, on <a href="https://pypi.org/project/thriftlm/">PyPI</a>.</p>
-          <p class="more-links">
-            <a href="https://pypi.org/project/thriftlm/">pypi</a>
-            <a href="https://samujure.github.io/ThriftLM/">docs</a>
-            <a href="https://github.com/samujure/ThriftLM">code</a>
-          </p>
-        </div>
-      </li>
-      <li id="doomsday">
-        <span class="when">2026 · in progress</span>
-        <div>
-          <h3>Doomsday Model</h3>
-          <p class="org">React, D3, LaTeX</p>
-          <p>A quantitative alternative to the Doomsday Clock. It models catastrophic risk across domains as the chance of entering a dangerous state times the chance that state turns catastrophic, using event-driven and hidden-state models calibrated against outcomes.</p>
-          <p class="more-links"><a href="https://github.com/samujure/DoomsdayModel">code</a></p>
-        </div>
-      </li>
-      <li id="gradient-atlas">
-        <span class="when">2026 · in progress</span>
-        <div>
-          <h3>GradientAtlas</h3>
-          <p class="org">React, Manim, Three.js, Mafs</p>
-          <p>A visual field notebook of the mathematics behind machine learning.</p>
-          <p class="more-links"><a href="https://github.com/samujure/GradientAtlas">code</a></p>
-        </div>
-      </li>
-      <li id="site">
-        <span class="when">2026</span>
-        <div>
-          <h3>This site</h3>
-          <p class="org">HTML, CSS</p>
-          <p>The landscape behind every page is one frame of Lingdong Huang's <a href="https://github.com/LingDong-/shan-shui-inf">{Shan, Shui}*</a>, which paints Chinese landscapes from code. The chalk pictures on the home page are drawn in Python.</p>
-          <p class="more-links"><a href="https://github.com/samujure/Personal-Portfolio">code</a></p>
-        </div>
-      </li>
+      {%- endfor %}
     </ul>
   </div>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <span>Srivamsi Amujure · UC San Diego · <a href="mailto:amujuresrivamsi@gmail.com">amujuresrivamsi@gmail.com</a></span>
-    <span>Landscape: <a href="https://github.com/LingDong-/shan-shui-inf">{Shan, Shui}*</a> by Lingdong Huang</span>
-  </div>
-</footer>
-</body>
-</html>

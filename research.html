@@ -1,59 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research — Srivamsi Amujure</title>
-<meta name="description" content="Research by Srivamsi Amujure on whether chain of thought causally affects language model behavior.">
-<meta property="og:title" content="Research — Srivamsi Amujure">
-<meta property="og:description" content="Research by Srivamsi Amujure on whether chain of thought causally affects language model behavior.">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<script src="js/landscape.js"></script>
-<link rel="stylesheet" href="css/site.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Srivamsi Amujure</a>
-    <nav class="nav" aria-label="Site">
-      <a href="index.html">Home</a>
-      <a href="research.html" aria-current="page">Research</a>
-      <a href="notes.html">Notes</a>
-      <a href="writing.html">Writing</a>
-      <a href="projects.html">Projects</a>
-      <a href="shelf.html">Shelf</a>
-      <a href="cv.html">CV</a>
-    </nav>
-  </div>
-</header>
-<hr class="rule">
-
+---
+layout: default
+title: Research
+description: Research by Srivamsi Amujure on chain-of-thought faithfulness and the causal analysis of model reasoning.
+---
 <main id="main" class="page">
   <div class="wrap">
     <h1>Research</h1>
-    <p class="intro">Interpretability, mostly. Whether the reasoning a model writes down is the reasoning it uses.</p>
+    <p class="intro">I'm interested in understanding how AI systems arrive at their decisions and how we can use that understanding to make them safer. Currently, I'm exploring this through mechanistic interpretability and the causal analysis of model reasoning.</p>
 
     <div class="group">
-      <h2>Papers</h2>
+      <h2>Current research</h2>
       <ul class="entries">
         <li id="cot">
           <span class="when">2026</span>
           <div class="paper">
-            <p class="status">In preparation</p>
+            <p class="status">Preprint in preparation</p>
             <h3>Does Chain-of-Thought Causally Affect Model Behavior?</h3>
-            <p class="authors"><b>Srivamsi Amujure</b>*, <span class="tbd">co-authors</span>
-              <small>*Equal contribution. Algoverse, mentored by Darpan Aswal (Université Grenoble Alpes).</small></p>
-            <p class="venue">EACL 2027 workshop, in preparation.</p>
-            <p>Reading a model's reasoning is only a useful safety check if that reasoning actually drives the answer. We test this on instruct and reasoning models by separating three questions: is the answer readable before reasoning starts, does the model use its reasoning, and does it need it. We use paired questions that expose a model's answer biases.</p>
+            <p class="venue">Algoverse · mentored by <a href="https://darpanaswal.github.io/#research">Darpan Aswal</a> (Université Grenoble Alpes)</p>
+            <p>When a language model writes out its reasoning, how much of that reasoning actually contributes to its answer?</p>
+            <p>We're investigating the causal relationship between chain-of-thought and model behavior, distinguishing between information already present in a model's internal representations and information that is transmitted through its written reasoning. Understanding this distinction may help us better assess the reliability of chain-of-thought as a tool for AI oversight.</p>
             <dl class="facts">
               <dt>My role</dt>
               <dd>Co-first author.</dd>
+              <!-- Add once public:
               <dt>Links</dt>
-              <dd><span class="tbd">paper</span> <span class="tbd">code</span></dd>
+              <dd><a href="PAPER-URL">paper</a> <a href="CODE-URL">code</a></dd> -->
             </dl>
           </div>
         </li>
@@ -62,20 +33,19 @@
 
     <div class="group">
       <h2>Research interests</h2>
-      <ul class="tags">
-        <li>CoT faithfulness</li>
-        <li>Mechanistic interpretability</li>
-        <li>Extending causal analysis to vision-language models</li>
-      </ul>
+      <dl class="interests">
+        <dt>Chain-of-thought faithfulness</dt>
+        <dd>Understanding when a model's written reasoning reflects the computations that actually determine its answer.</dd>
+        <dt>Mechanistic and causal interpretability</dt>
+        <dd>Understanding how information is represented and used inside neural networks, and what causal interventions can tell us about their behavior.</dd>
+        <dt>AI oversight and monitoring</dt>
+        <dd>Investigating what we can learn about potentially undesirable model behavior from reasoning traces and internal representations, and where these approaches break down.</dd>
+        <dt>Planning and strategic reasoning</dt>
+        <dd>Understanding how models represent goals, future consequences, and different temporal horizons.</dd>
+        <dt>Multimodal interpretability</dt>
+        <dd>Exploring how causal interpretability techniques can be extended to models that reason across language and visual information.</dd>
+      </dl>
+      <p>I explore some of these questions in more detail in my <a href="{{ '/notes.html' | relative_url }}">research notebook</a>.</p>
     </div>
   </div>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <span>Srivamsi Amujure · UC San Diego · <a href="mailto:amujuresrivamsi@gmail.com">amujuresrivamsi@gmail.com</a></span>
-    <span>Landscape: <a href="https://github.com/LingDong-/shan-shui-inf">{Shan, Shui}*</a> by Lingdong Huang</span>
-  </div>
-</footer>
-</body>
-</html>

@@ -1,0 +1,58 @@
+# The Projects page. A project gets a full write-up page once _projects/<id>.md is published;
+# until then it shows as a summary with links. "summary" may contain HTML links.
+
+- id: inktex
+  title: InkTeX
+  when: 2026 – present
+  stack: PyTorch, ONNX, JavaScript
+  summary: >-
+    Writing math by hand is faster than typing LaTeX, but getting it into a document is tedious. InkTeX recognises
+    handwritten math in real time, both the symbols and how they're laid out on the page, and converts it to LaTeX,
+    running entirely in the browser. It's growing into a handwriting-first LaTeX editor. Successor to
+    <a href="https://github.com/samujure/BUDDHI.v0.1.0">BUDDHI</a>.
+  links:
+    - { label: demo, url: "https://www.youtube.com/watch?v=Hp_F7IELwfE" }
+    - { label: code, url: "https://github.com/samujure/InkTeX" }
+
+- id: thriftlm
+  title: ThriftLM
+  when: 2024 – present
+  stack: Python, Redis, Supabase pgvector
+  summary: >-
+    Agent workflows keep paying an LLM to re-plan tasks they've already solved. ThriftLM caches reusable plans instead
+    of query–response pairs, recognises when a new task matches a cached plan, and checks the plan still fits before
+    skipping the planner. Open source, on <a href="https://pypi.org/project/thriftlm/">PyPI</a>.
+  links:
+    - { label: pypi, url: "https://pypi.org/project/thriftlm/" }
+    - { label: docs, url: "https://samujure.github.io/ThriftLM/" }
+    - { label: code, url: "https://github.com/samujure/ThriftLM" }
+
+- id: doomsday
+  title: Doomsday Model
+  when: 2026 · in progress
+  stack: React, D3, LaTeX
+  summary: >-
+    A quantitative alternative to the Doomsday Clock. It models catastrophic risk across domains as the chance of
+    entering a dangerous state times the chance that state turns catastrophic, using event-driven and hidden-state
+    models. It's an exploration of how to reason about these risks, not a validated forecast.
+  links:
+    - { label: code, url: "https://github.com/samujure/DoomsdayModel" }
+
+- id: gradient-atlas
+  title: GradientAtlas
+  when: 2026 · in progress
+  stack: React, Manim, Three.js, Mafs
+  summary: A visual field notebook of the mathematics behind machine learning.
+  links:
+    - { label: code, url: "https://github.com/samujure/GradientAtlas" }
+
+- id: site
+  title: This site
+  when: 2026
+  stack: Jekyll, HTML, CSS
+  summary: >-
+    The landscape behind every page is one frame of Lingdong Huang's
+    <a href="https://github.com/LingDong-/shan-shui-inf">{Shan, Shui}*</a>, which paints Chinese landscapes from code.
+    The chalk pictures on the home page are drawn in Python.
+  links:
+    - { label: code, url: "https://github.com/samujure/Personal-Portfolio" }
