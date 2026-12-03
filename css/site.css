@@ -34,7 +34,8 @@ body {
   font-feature-settings: "kern", "liga";
 }
 
-/* The landscape: one frame of {Shan, Shui}*, fixed to the bottom of the window, faint enough to read over. */
+/* The landscape: one frame of {Shan, Shui}*, fixed to the bottom of the window, faint enough to read over.
+   js/landscape.js picks a new frame from img/shanshui/ every two days; without JavaScript it's seed 2718. */
 body::before {
   content: "";
   position: fixed;
@@ -42,8 +43,8 @@ body::before {
   z-index: -1;
   pointer-events: none;
   /* about the bottom 55% of the window, wider than the screen so the hills run off both edges */
-  background: url("../img/shanshui.webp") center bottom / max(100vw, 205vh) auto no-repeat;
-  opacity: 0.62;
+  background: var(--landscape, url("../img/shanshui/2718.webp")) center bottom / max(100vw, 205vh) auto no-repeat;
+  opacity: 0.4;
   -webkit-mask-image: linear-gradient(to top, #000 62%, transparent 100%);
   mask-image: linear-gradient(to top, #000 62%, transparent 100%);
 }
@@ -128,6 +129,9 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 .group { margin: 0 0 40px; }
 .group h2 { font-weight: 500; font-size: 1.45rem; margin: 0 0 10px; }
 .group > p { color: var(--ink-2); max-width: 66ch; margin: 0 0 12px; }
+.questions { margin: 0 0 14px; padding-left: 1.3em; max-width: 66ch; color: var(--ink); }
+.questions li { margin: 0 0 8px; padding-left: 4px; }
+.questions li::marker { color: var(--accent); }
 .entries { list-style: none; margin: 0; padding: 0; }
 .entries li { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 14px 0; border-top: 1px solid var(--rule); }
 .entries li:last-child { border-bottom: 1px solid var(--rule); }
@@ -187,7 +191,7 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 /* ---- responsive ---- */
 @media (max-width: 680px) {
   body { font-size: 17px; }
-  body::before { background-size: auto 46vh; opacity: 0.5; }
+  body::before { background-size: auto 46vh; opacity: 0.32; }
   .hero { padding: 36px 0 30px; }
   .hero .wrap { grid-template-columns: 1fr; gap: 24px; }
   .hero img.portrait { width: 132px; height: 132px; }
