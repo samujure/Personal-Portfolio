@@ -41,12 +41,16 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("../img/shanshui.webp") center bottom / max(100vw, 1500px) auto no-repeat;
-  opacity: 0.24;
-  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent 92%);
-  mask-image: linear-gradient(to top, #000 55%, transparent 92%);
+  /* about the bottom 55% of the window, wider than the screen so the hills run off both edges */
+  background: url("../img/shanshui.webp") center bottom / max(100vw, 205vh) auto no-repeat;
+  opacity: 0.4;
+  -webkit-mask-image: linear-gradient(to top, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 62%, transparent 100%);
 }
 main { flex: 1; }
+/* a soft halo of paper around the text, so the ink behind never runs through a letter */
+main, .site-header, .site-footer { text-shadow: 0 0 2px var(--paper), 0 0 6px var(--paper), 0 0 12px var(--paper); }
+.rec input, .rec button { text-shadow: none; }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
@@ -183,7 +187,7 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 /* ---- responsive ---- */
 @media (max-width: 680px) {
   body { font-size: 17px; }
-  body::before { background-size: 1000px auto; opacity: 0.18; }
+  body::before { background-size: auto 46vh; opacity: 0.32; }
   .hero { padding: 36px 0 30px; }
   .hero .wrap { grid-template-columns: 1fr; gap: 24px; }
   .hero img.portrait { width: 132px; height: 132px; }
