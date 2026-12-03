@@ -4,13 +4,12 @@ GitHub Pages builds this site with Jekyll every time `main` changes. You never r
 
 ## Writing a note or an essay
 
-Every paper note, connecting note, experiment, essay and project write-up already has a draft waiting for you:
+Every paper note, connecting note, essay and project write-up already has a draft waiting for you:
 
 | To write | Open | It shows up on |
 | --- | --- | --- |
 | A paper note, e.g. Turpin et al. | `_notes/turpin-2023.md` | Notes |
 | A connecting note, e.g. "Knowing versus using" | `_notes/knowing-versus-using.md` | Notes |
-| An experiment or replication | `_notes/replicating-unfaithful-cot.md` (and the other two) | Notes |
 | An essay | `_essays/understanding-intelligence.md` (and the other four) | Writing, and the latest three on Home |
 | A project write-up | `_projects/inktex.md` (and the other three) | Projects |
 
@@ -36,10 +35,9 @@ Notes and essays are Markdown.
 1. Copy the matching file from `_templates/` into `_notes/`, `_essays/` or `_projects/`, and name it `<id>.md`.
 2. Add an entry with the same `id` to the right data file. That's where the title and one-line description live:
    - papers and connecting notes: `_data/reading.yml`, under a thread
-   - open questions and experiments: `_data/notebook.yml`
    - essays: `_data/writing.yml`
    - projects: `_data/projects.yml`
-3. A new reading thread is a new block in `_data/reading.yml`, with a title, description, papers and connections.
+3. A new reading thread is a new block in `_data/reading.yml`, with a title, papers and connections. It gets the next Roman numeral.
 
 The Notes and Writing pages show no status labels. An entry is a title, its authors and year where it has them, a line, and links. The title becomes a link once the page exists.
 
