@@ -19,7 +19,6 @@ Then open http://localhost:8000. Opening `index.html` straight from disk also wo
 | `notes.html` | Research notes: CoT paper notes, replication logs, InkTeX reproduction notes |
 | `writing.html` | Empty until the first piece is out |
 | `projects.html` | Projects as a dated list, no pictures |
-| `ideas.html` | Idea lab: things started or sketched |
 | `shelf.html` | Books, plus the "recommend one" form |
 | `cv.html` | CV and contact |
 | `css/site.css` | All the styling. Colours and fonts are variables at the top |
