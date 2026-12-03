@@ -23,6 +23,7 @@ Then open http://localhost:8000. Opening `index.html` straight from disk also wo
 | `cv.html` | The formal version |
 | `css/site.css` | All the styling. Colours and fonts are variables at the top |
 | `js/shelf.js` | The shelf form. Saves in the visitor's browser only |
+| `img/portrait.jpg` | The photo beside the intro |
 | `img/shanshui.webp` | The background landscape, made by `tools/shanshui.py` |
 | `img/tiles/*.svg` | The four chalk pictures, made by `tools/tiles.py` |
 | `tools/check.py` | Opens every page at three sizes, saves screenshots, fails on errors and broken links |
@@ -32,7 +33,7 @@ Then open http://localhost:8000. Opening `index.html` straight from disk also wo
 - **Add a project:** copy an `<li>` in `projects.html`. Only add it to Selected work on the home page if it's one of the best three or four.
 - **Change a Selected work card:** the cards are in `index.html`. Each picture is a function in `tools/tiles.py`; run `python3 tools/tiles.py thriftlm` to redraw one.
 - **Add a piece of writing:** the format is in a comment in `writing.html`. Replace the "Up soon" line on the home page with the newest pieces.
-- **Add a portrait:** Whang's home page has a photo beside the intro. To do the same, save a photo you took as `img/portrait.jpg` and ask for the hero to be switched to the two-column layout.
+- **Change the portrait:** replace `img/portrait.jpg` with a square photo you took, about 480 px, with its metadata stripped (`convert in.jpg -auto-orient -strip -resize 480x480^ -gravity center -extent 480x480 img/portrait.jpg`).
 - **Add the CV PDF:** save it as `cv.pdf` and point the CV links at it, or link it from the top of `cv.html`.
 - **Add the email:** the spot is marked with a comment in the home page's link row.
 

@@ -13,7 +13,7 @@ Vamsi's personal site: seven static pages in the layout of [Whang Shih Ee's site
 - The research page is set like a publication list (status, title, authors with equal-contribution marks, venue, abstract, role, links). Never state a result or method detail Vamsi has not confirmed.
 - Numbers on the page must be real and checkable. An unknown stays a `<span class="tbd">` until Vamsi supplies it.
 - Do not put an email address on the page until Vamsi says which one. The same goes for a phone number, which never goes on the site.
-- Only use photos Vamsi took or has permission to use. No press photos, no stock, nothing lifted from another site.
+- Only use photos Vamsi took or has permission to use. No press photos, no stock, nothing lifted from another site. Strip metadata (location) from any photo before committing it.
 - Keep the credits: {Shan, Shui}* (MIT) and the Hershey fonts in `THIRD_PARTY.md` and the footer.
 - Keep it accessible: every image has alt text, the skip link stays, links are real links, and the hover lift is off under `prefers-reduced-motion`.
 
@@ -29,10 +29,9 @@ It serves the folder, opens every page at desktop, laptop and phone sizes, and e
 ## Backlog, one sitting each
 
 1. Fill the placeholders listed in `README.md` as the real numbers and links exist.
-2. Portrait: a photo beside the intro, as on Whang's home page, once Vamsi has one he took.
-3. CV PDF and email, once Vamsi says which address.
-4. Writing: first pieces, then swap the home page's "Up soon" line for the newest two or three.
-5. Notes: move the existing notes over.
-6. Shelf backend: send recommendations somewhere Vamsi can approve them before they show.
-7. Share card: an Open Graph image.
-8. Custom domain.
+2. CV PDF and email, once Vamsi says which address.
+3. Writing: first pieces, then swap the home page's "Up soon" line for the newest two or three.
+4. Notes: move the existing notes over.
+5. Shelf backend: send recommendations somewhere Vamsi can approve them before they show.
+6. Share card: an Open Graph image.
+7. Custom domain.

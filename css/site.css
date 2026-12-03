@@ -71,6 +71,8 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 
 /* ---- hero ---- */
 .hero { padding: 56px 0 44px; }
+.hero .wrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: start; }
+.hero img.portrait { width: 200px; height: 200px; object-fit: cover; border-radius: 10px; filter: saturate(0.92); }
 .hero h1 { font-weight: 500; font-size: 2.3rem; line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.005em; }
 .hero p { font-size: 1.1rem; margin: 0 0 14px; max-width: 64ch; color: var(--ink-2); }
 .hero p.lede { font-size: 1.28rem; line-height: 1.45; color: var(--ink); }
@@ -181,6 +183,8 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
   body { font-size: 17px; }
   body::before { background-size: 1000px auto; opacity: 0.18; }
   .hero { padding: 36px 0 30px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 24px; }
+  .hero img.portrait { width: 132px; height: 132px; }
   .hero h1 { font-size: 1.9rem; }
   .hero p.lede { font-size: 1.15rem; }
   .cards { grid-template-columns: 1fr; gap: 32px; }
