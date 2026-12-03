@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects — Srivamsi Amujure</title>
-<meta name="description" content="Everything Srivamsi Amujure has built or is building: InkTeX, ThriftLM, the Doomsday Model, Gradient Atlas, MOM and more.">
+<meta name="description" content="Projects by Srivamsi Amujure: InkTeX, ThriftLM, the Doomsday Model, GradientAtlas and this site.">
 <meta property="og:title" content="Projects — Srivamsi Amujure">
-<meta property="og:description" content="Everything Srivamsi Amujure has built or is building: InkTeX, ThriftLM, the Doomsday Model, Gradient Atlas, MOM and more.">
+<meta property="og:description" content="Projects by Srivamsi Amujure: InkTeX, ThriftLM, the Doomsday Model, GradientAtlas and this site.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,9 +21,10 @@
     <nav class="nav" aria-label="Site">
       <a href="index.html">Home</a>
       <a href="research.html">Research</a>
-      <a href="projects.html" aria-current="page">Projects</a>
-      <a href="writing.html">Writing</a>
       <a href="notes.html">Notes</a>
+      <a href="writing.html">Writing</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="ideas.html">Idea lab</a>
       <a href="shelf.html">Shelf</a>
       <a href="cv.html">CV</a>
     </nav>
@@ -33,80 +34,60 @@
 
 <main id="main" class="page">
   <div class="wrap">
-    <h1>All projects</h1>
-    <p class="intro">Everything in one place, finished or not. The <a href="cv.html">CV</a> has the short version.</p>
+    <h1>Projects</h1>
+    <p class="intro">Things I've built or am building. The rest live in the <a href="ideas.html">idea lab</a>.</p>
 
-    <!-- ======================= RESEARCH ======================= -->
-    <div class="group">
-      <h2>Research</h2>
-      <ul class="entries">
-        <li>
-          <span class="when">2026</span>
-          <div>
-            <h3><a href="research.html">Does Chain-of-Thought Causally Affect Model Behavior?</a></h3>
-            <p class="org">Algoverse · paper in preparation · co-first author</p>
-            <p>Tests whether a model's chain of thought causally shapes its answer. I reproduced implicit post-hoc rationalization on four open models and ran causal tracing over the chain of thought.</p>
-            <p class="more-links"><a href="research.html">details</a></p>
-          </div>
-        </li>
-      </ul>
-    </div>
-
-    <!-- ======================= ML AND TOOLS ======================= -->
-    <div class="group">
-      <h2>Machine learning and tools</h2>
-      <ul class="entries">
-        <li id="inktex">
-          <span class="when">2026 – present</span>
-          <div>
-            <h3>InkTeX</h3>
-            <p class="org">Handwritten math to LaTeX · PyTorch, ONNX, JavaScript</p>
-            <p>Write math by hand, get LaTeX back. The first version was a Chrome extension: it reads the 2D structure of an expression (fractions, exponents, nesting) with a CNN I trained to 98.76% accuracy on 72 symbol classes from 270k images, exported to ONNX so it runs entirely in the browser. It grew out of an earlier handwriting calculator, <a href="https://github.com/samujure/BUDDHI.v0.1.0">BUDDHI</a>.</p>
-            <p>Version 2 is a handwriting-first editor for iPad: you write and it typesets as you go. The recognition model is my own, trained on pen strokes rather than screenshots, and nothing you write is sent to anyone's API.</p>
-            <p class="more-links"><a href="https://github.com/samujure/InkTeX">code</a></p>
-          </div>
-        </li>
-        <li id="thriftlm">
-          <span class="when">2024 – present</span>
-          <div>
-            <h3>ThriftLM</h3>
-            <p class="org">Cache layer for LLM apps and agents · Python, Redis, Supabase pgvector</p>
-            <p>Version 1 is a response cache: repeated or reworded queries are caught by an exact-hash lookup in Redis, then a local cosine-similarity index, then pgvector, before they reach the provider. Version 2 caches plans: a new task is matched to an intent bucket, candidate plans are reranked, filled with the caller's context and validated, and on a hit the planner never runs. On a miss, the finished run is turned into a reusable template. 364 tests pass.</p>
-            <p class="more-links">
-              <a href="https://pypi.org/project/thriftlm/">pypi</a>
-              <a href="https://samujure.github.io/ThriftLM/">docs</a>
-              <a href="https://github.com/samujure/ThriftLM">code</a>
-            </p>
-          </div>
-        </li>
-        <li id="doomsday">
-          <span class="when">2026 · in progress</span>
-          <div>
-            <h3>Doomsday Model</h3>
-            <p class="org">Probabilistic global threat engine · React, D3, LaTeX</p>
-            <p>A quantitative alternative to the Bulletin of the Atomic Scientists' Doomsday Clock, covering nuclear, climate, biosecurity, AI and geopolitical risk. Built on Hawkes processes, hidden Markov models, Bayesian conjugate priors and a t-copula with dynamic conditional correlation, and calibrated with Brier scores. The model splits P(catastrophe) into P(danger state) × P(catastrophe | danger state), because close calls are common and catastrophes are not. The framework is written up in a 65+ page LaTeX manuscript, with a React and D3 dashboard.</p>
-            <p class="more-links"><a href="https://github.com/samujure/DoomsdayModel">code</a></p>
-          </div>
-        </li>
-        <li id="gradient-atlas">
-          <span class="when">2026 · in progress</span>
-          <div>
-            <h3>Gradient Atlas</h3>
-            <p class="org">ML mathematics, drawn · React, Manim, Three.js, Mafs</p>
-            <p>A field notebook for the math behind machine learning, from maximum likelihood to transformers, in six chapters. Each topic gets a derivation, a visualization in Manim, Three.js or Mafs, code from scratch and a notebook. Built out of my own study notes.</p>
-            <p class="more-links"><a href="https://github.com/samujure/GradientAtlas">code</a> <span class="tbd">live site</span></p>
-          </div>
-        </li>
-        <li id="mom">
-          <span class="when">2026 · in progress</span>
-          <div>
-            <h3>MOM</h3>
-            <p class="org">Monitor, Organize, Motivate · local-first accountability agent · Python, SQLite, Pydantic</p>
-            <p>An open-source agent that checks signals I've approved, such as deadlines, receipts, gym visits, app usage and git activity, against the plan I agreed to, with no manual logging. A privacy guard passes only structured facts to the language model. Missed plans escalate in five levels; level five turns the phone off. Phase 1 is done, with 203 passing tests and zero privacy bypasses.</p>
-          </div>
-        </li>
-      </ul>
-    </div>
+    <ul class="entries">
+      <li id="inktex">
+        <span class="when">2026 – present</span>
+        <div>
+          <h3>InkTeX</h3>
+          <p class="org">PyTorch, ONNX, JavaScript</p>
+          <p>Writing math by hand is faster than typing LaTeX, but getting it into a document is tedious. InkTeX recognises handwritten math in real time, both the symbols and how they're laid out on the page, and converts it to LaTeX, running entirely in the browser. It's growing into a handwriting-first LaTeX editor. Successor to <a href="https://github.com/samujure/BUDDHI.v0.1.0">BUDDHI</a>.</p>
+          <p class="more-links"><a href="https://github.com/samujure/InkTeX">code</a></p>
+        </div>
+      </li>
+      <li id="thriftlm">
+        <span class="when">2024 – present</span>
+        <div>
+          <h3>ThriftLM</h3>
+          <p class="org">Python, Redis, Supabase pgvector</p>
+          <p>Agent workflows keep paying an LLM to re-plan tasks they've already solved. ThriftLM caches reusable plans instead of query–response pairs, recognises when a new task matches a cached plan, and checks the plan still fits before skipping the planner. Open source, on <a href="https://pypi.org/project/thriftlm/">PyPI</a>.</p>
+          <p class="more-links">
+            <a href="https://pypi.org/project/thriftlm/">pypi</a>
+            <a href="https://samujure.github.io/ThriftLM/">docs</a>
+            <a href="https://github.com/samujure/ThriftLM">code</a>
+          </p>
+        </div>
+      </li>
+      <li id="doomsday">
+        <span class="when">2026 · in progress</span>
+        <div>
+          <h3>Doomsday Model</h3>
+          <p class="org">React, D3, LaTeX</p>
+          <p>A quantitative alternative to the Doomsday Clock. It models catastrophic risk across domains as the chance of entering a dangerous state times the chance that state turns catastrophic, using event-driven and hidden-state models calibrated against outcomes.</p>
+          <p class="more-links"><a href="https://github.com/samujure/DoomsdayModel">code</a></p>
+        </div>
+      </li>
+      <li id="gradient-atlas">
+        <span class="when">2026 · in progress</span>
+        <div>
+          <h3>GradientAtlas</h3>
+          <p class="org">React, Manim, Three.js, Mafs</p>
+          <p>A visual field notebook of the mathematics behind machine learning.</p>
+          <p class="more-links"><a href="https://github.com/samujure/GradientAtlas">code</a></p>
+        </div>
+      </li>
+      <li id="site">
+        <span class="when">2026</span>
+        <div>
+          <h3>This site</h3>
+          <p class="org">HTML, CSS</p>
+          <p>The landscape behind every page is one frame of Lingdong Huang's <a href="https://github.com/LingDong-/shan-shui-inf">{Shan, Shui}*</a>, which paints Chinese landscapes from code. The chalk pictures on the home page are drawn in Python.</p>
+          <p class="more-links"><a href="https://github.com/samujure/Personal-Portfolio">code</a></p>
+        </div>
+      </li>
+    </ul>
   </div>
 </main>
 

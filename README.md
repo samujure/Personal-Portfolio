@@ -16,11 +16,12 @@ Then open http://localhost:8000. Opening `index.html` straight from disk also wo
 | --- | --- |
 | `index.html` | Home: intro, Selected work cards, Writing, Experience, Training and community |
 | `research.html` | The paper, set like a publication list, and research interests |
-| `projects.html` | Every project as a dated list, no pictures |
+| `notes.html` | Research notes: CoT paper notes, replication logs, InkTeX reproduction notes |
 | `writing.html` | Empty until the first piece is out |
-| `notes.html` | Paper notes, replication logs, InkTeX reproduction notes |
+| `projects.html` | Projects as a dated list, no pictures |
+| `ideas.html` | Idea lab: things started or sketched |
 | `shelf.html` | Books, plus the "recommend one" form |
-| `cv.html` | The formal version |
+| `cv.html` | CV and contact |
 | `css/site.css` | All the styling. Colours and fonts are variables at the top |
 | `js/shelf.js` | The shelf form. Saves in the visitor's browser only |
 | `img/portrait.jpg` | The photo beside the intro |
@@ -42,7 +43,7 @@ Then open http://localhost:8000. Opening `index.html` straight from disk also wo
 Anything in a dashed underline is a placeholder (`<span class="tbd">`):
 
 - Research: co-authors, the main result, paper and code links
-- Projects: Gradient Atlas live link
+- Projects: GradientAtlas live link, if there is one
 - Notes: the notes themselves
 - CV: the PDF
 

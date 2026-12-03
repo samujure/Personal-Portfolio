@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Srivamsi Amujure</title>
-<meta name="description" content="Srivamsi (Vamsi) Amujure, Math-CS at UC San Diego. Research on chain-of-thought faithfulness and interpretability at Algoverse; building InkTeX and ThriftLM.">
+<meta name="description" content="Srivamsi (Vamsi) Amujure, Math-CS at UC San Diego. Interpretability research at Algoverse.">
 <meta property="og:title" content="Srivamsi Amujure">
-<meta property="og:description" content="Srivamsi (Vamsi) Amujure, Math-CS at UC San Diego. Research on chain-of-thought faithfulness and interpretability at Algoverse; building InkTeX and ThriftLM.">
+<meta property="og:description" content="Srivamsi (Vamsi) Amujure, Math-CS at UC San Diego. Interpretability research at Algoverse.">
 <meta property="og:image" content="https://samujure.github.io/Personal-Portfolio/img/portrait.jpg">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,9 +22,10 @@
     <nav class="nav" aria-label="Site">
       <a href="index.html" aria-current="page">Home</a>
       <a href="research.html">Research</a>
-      <a href="projects.html">Projects</a>
-      <a href="writing.html">Writing</a>
       <a href="notes.html">Notes</a>
+      <a href="writing.html">Writing</a>
+      <a href="projects.html">Projects</a>
+      <a href="ideas.html">Idea lab</a>
       <a href="shelf.html">Shelf</a>
       <a href="cv.html">CV</a>
     </nav>
@@ -40,13 +41,10 @@
     <div>
     <h1>Hi, I'm Vamsi.</h1>
     <p class="lede">
-      I study math and computer science at UC San Diego. I care about AI safety, and right now that means interpretability: whether the reasoning a language model writes down is the reasoning it actually uses.
+      I'm a Math-CS student at UC San Diego. I work on interpretability, mostly on whether the reasoning a language model writes down is what actually drives its answer.
     </p>
     <p>
-      I'm a student researcher at <a href="research.html">Algoverse</a>, where I'm co-authoring a paper on whether chain of thought causally affects model behavior. On the side I'm building <a href="projects.html#inktex">InkTeX</a>, which turns handwritten math into LaTeX, and I maintain <a href="https://pypi.org/project/thriftlm/">ThriftLM</a>, a plan cache for LLM agents.
-    </p>
-    <p>
-      Before that I automated data pipelines at Scripps Institution of Oceanography. I also read several books at once and keep a <a href="shelf.html">shelf</a> of them here.
+      I'm a student researcher at <a href="research.html">Algoverse</a>, where we're writing a paper on chain-of-thought faithfulness. Outside research I build tools, mostly <a href="projects.html#inktex">InkTeX</a> and <a href="projects.html#thriftlm">ThriftLM</a>, and keep a list of <a href="ideas.html">ideas</a> I want to get to.
     </p>
     <div class="links">
       <a href="https://github.com/samujure">GitHub</a>
@@ -70,8 +68,8 @@
       <div class="card">
         <a class="tile" href="research.html"><img src="img/tiles/cot.svg" alt="Chalk sketch: a question, four reasoning steps and an answer in a chain; a corrupted run above patches step three, and a note asks whether the answer moves" width="800" height="500"></a>
         <h3><a href="research.html">Does Chain-of-Thought Causally Affect Model Behavior?</a></h3>
-        <div class="meta">Paper in preparation · Algoverse · 2026</div>
-        <p>Co-first author. We intervene on a model's written reasoning and measure whether its final answer changes, to tell reasoning that drives the answer from reasoning written alongside it. I reproduced implicit post-hoc rationalization on four open models and ran causal tracing over the chain of thought.</p>
+        <div class="meta">Algoverse · EACL 2027 workshop, in preparation</div>
+        <p>Reading a model's reasoning is only a useful safety check if that reasoning actually drives the answer. We test this on instruct and reasoning models by separating three questions: is the answer readable before reasoning starts, does the model use its reasoning, and does it need it. We use paired questions that expose a model's answer biases.</p>
         <div class="card-links">
           <a href="research.html">details</a>
         </div>
@@ -81,7 +79,7 @@
         <a class="tile" href="projects.html#inktex"><img src="img/tiles/inktex.svg" alt="Chalk sketch: a handwritten integral of x squared from 0 to 1, an arrow, and the same expression typed out as LaTeX" width="800" height="500"></a>
         <h3><a href="projects.html#inktex">InkTeX</a></h3>
         <div class="meta">Handwritten math to LaTeX · 2026</div>
-        <p>Write math by hand, get LaTeX back. The first version was a Chrome extension running my own CNN entirely in the browser: 98.76% accuracy on 72 symbol classes, trained on 270k images. Now rebuilding it as a handwriting-first editor for iPad.</p>
+        <p>Writing math by hand is faster than typing LaTeX, but getting it into a document is tedious. InkTeX recognises handwritten math in real time, both the symbols and how they're laid out on the page, and converts it to LaTeX, running entirely in the browser. It's growing into a handwriting-first LaTeX editor. Successor to <a href="https://github.com/samujure/BUDDHI.v0.1.0">BUDDHI</a>.</p>
         <div class="card-links">
           <a href="https://github.com/samujure/InkTeX">code</a>
         </div>
@@ -90,8 +88,8 @@
       <div class="card">
         <a class="tile" href="projects.html#thriftlm"><img src="img/tiles/thriftlm.svg" alt="Chalk sketch: an agent's plan tree is stored in a plan cache, and on a later run the same plan comes back with fresh slots filled in, with no planner call" width="800" height="500"></a>
         <h3><a href="projects.html#thriftlm">ThriftLM</a></h3>
-        <div class="meta">Python package on PyPI · 2024 – present</div>
-        <p>A cache layer for LLM apps. Version 1 catches repeated or reworded queries before they reach the provider. Version 2 caches the plans agents make, so a similar task gets a validated plan back with fresh context filled in, and the planner never runs.</p>
+        <div class="meta">Plan cache for LLM agents · 2024 – present</div>
+        <p>Agent workflows keep paying an LLM to re-plan tasks they've already solved. ThriftLM caches reusable plans instead of query–response pairs, recognises when a new task matches a cached plan, and checks the plan still fits before skipping the planner. Open source, on <a href="https://pypi.org/project/thriftlm/">PyPI</a>.</p>
         <div class="card-links">
           <a href="https://pypi.org/project/thriftlm/">pypi</a>
           <a href="https://samujure.github.io/ThriftLM/">docs</a>
@@ -102,8 +100,8 @@
       <div class="card">
         <a class="tile" href="projects.html#doomsday"><img src="img/tiles/doomsday.svg" alt="Chalk sketch: a half-circle gauge labelled P of catastrophe fed by five risk domains, above the formula P of catastrophe equals P of danger times P of catastrophe given danger" width="800" height="500"></a>
         <h3><a href="projects.html#doomsday">Doomsday Model</a></h3>
-        <div class="meta">Probabilistic threat engine · in progress</div>
-        <p>A quantitative alternative to the Doomsday Clock, across nuclear, climate, biosecurity, AI and geopolitical risk. Hawkes processes, hidden Markov models, Bayesian priors and a t-copula, written up in a 65+ page LaTeX manuscript, with a React and D3 dashboard.</p>
+        <div class="meta">Probabilistic risk model · in progress</div>
+        <p>A quantitative alternative to the Doomsday Clock. It models catastrophic risk across domains as the chance of entering a dangerous state times the chance that state turns catastrophic, using event-driven and hidden-state models calibrated against outcomes.</p>
         <div class="card-links">
           <a href="https://github.com/samujure/DoomsdayModel">code</a>
         </div>
@@ -120,7 +118,7 @@
       <h2>Writing</h2>
       <a class="more" href="writing.html">All writing</a>
     </div>
-    <p class="note">Putting a few pieces together. Up soon.</p>
+    <p class="note">Putting a few pieces together; up soon.</p>
   </div>
 </section>
 
@@ -132,10 +130,10 @@
     </div>
     <!-- one <li> per line; <small> is the optional second line -->
     <ul class="list">
-      <li><span class="when">2026</span><span class="what">Student Researcher, Algoverse <small>LLM interpretability: chain-of-thought faithfulness</small></span></li>
-      <li><span class="when">2025</span><span class="what">Development Assistant, Scripps Institution of Oceanography <small>Python automation for donor data and gift acknowledgments</small></span></li>
-      <li><span class="when">2023</span><span class="what">Research Intern, SPARC <small>Modelling elephant movement to give villages early warning</small></span></li>
-      <li><span class="when">2023</span><span class="what">Research Intern, Indian Institute of Soil and Water Conservation <small>GIS mapping of farmland for watershed planning in the Eastern Ghats</small></span></li>
+      <li><span class="when">Jul 2026 –</span><span class="what">Algoverse, student researcher in mechanistic interpretability <small>CoT faithfulness research, mentored by Darpan Aswal (Université Grenoble Alpes)</small></span></li>
+      <li><span class="when">2025</span><span class="what">Scripps Institution of Oceanography, Development Assistant <small>Automated donor-data processing and recurring campaign workflows in Python</small></span></li>
+      <li><span class="when">2023</span><span class="what">Indian Institute of Soil and Water Conservation (IISWC) <small>Geospatial mapping with ArcGIS</small></span></li>
+      <li><span class="when">2023</span><span class="what">SPARC <small>Machine learning on elephant migration data</small></span></li>
     </ul>
   </div>
 </section>
@@ -147,10 +145,10 @@
       <h2>Training and community</h2>
     </div>
     <ul class="list">
-      <li><span class="when">2026</span><span class="what">ARENA <small>Working through the curriculum on my own</small></span></li>
-      <!-- Add once finished: <li><span class="when">2027</span><span class="what">BlueDot Impact, Technical AI Safety <small></small></span></li> -->
-      <li><span class="when">2026</span><span class="what">AIA UCSD <small>Member</small></span></li>
-      <li><span class="when">2024</span><span class="what"><a href="https://spis.ucsd.edu/">UCSD SPIS</a> <small>Five weeks living on campus before freshman year, learning machine learning and programming through projects with CSE faculty. One of the best times of my life.</small></span></li>
+      <li><span class="when">2026</span><span class="what">ARENA <small>Self-study</small></span></li>
+      <li><span class="when">2026</span><span class="what">AIA UCSD</span></li>
+      <li><span class="when">2024</span><span class="what"><a href="https://spis.ucsd.edu/">UCSD SPIS</a> <small>Data pipeline project. One of the best times of my life.</small></span></li>
+      <!-- Add once finished: <li><span class="when">2027</span><span class="what">BlueDot Impact, Technical AI Safety</span></li> -->
     </ul>
   </div>
 </section>
