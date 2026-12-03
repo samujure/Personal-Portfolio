@@ -114,6 +114,8 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 .list li:last-child { border-bottom: 1px solid var(--rule); }
 .list .when { font-style: italic; color: var(--muted); padding-top: 1px; }
 .list .what small { display: block; color: var(--ink-2); font-size: 1rem; margin-top: 2px; }
+.list .what > a { color: var(--ink); border-bottom: 1px solid var(--rule); }
+.list .what > a:hover { color: var(--accent-hover); border-color: var(--accent-hover); text-decoration: none; }
 
 /* ---- inner pages ---- */
 .page { padding: 48px 0 24px; }
