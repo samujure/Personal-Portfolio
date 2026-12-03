@@ -1,0 +1,75 @@
+# Reading threads on the Notes page. Each paper and each connecting note has an id.
+# When _notes/<id>.md exists and isn't "published: false", the title links to it.
+# Every title, author list, year and link here was checked against arXiv.
+
+- title: Can we trust a model's reasoning?
+  description: Exploring faithfulness and monitorability in language models.
+  papers:
+    - id: turpin-2023
+      title: Language Models Don't Always Say What They Think
+      full_title: "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting"
+      authors: Turpin et al.
+      year: 2023
+      link: https://arxiv.org/abs/2305.04388
+      description: How input biases influence model predictions without appearing in their explanations.
+    - id: lanham-2023
+      title: Measuring Faithfulness in Chain-of-Thought Reasoning
+      authors: Lanham et al.
+      year: 2023
+      link: https://arxiv.org/abs/2307.13702
+      description: Using interventions on written reasoning to investigate whether models rely on it.
+    - id: chen-2025
+      title: Reasoning Models Don't Always Say What They Think
+      authors: Chen et al.
+      year: 2025
+      link: https://arxiv.org/abs/2505.05410
+      description: Examining faithfulness in reasoning models and whether their chains of thought disclose the influence of external hints.
+    - id: korbak-2025
+      title: "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety"
+      authors: Korbak et al.
+      year: 2025
+      link: https://arxiv.org/abs/2507.11473
+      description: Understanding the potential and limitations of monitoring models through their reasoning.
+    - id: meek-2025
+      title: Measuring Chain-of-Thought Monitorability Through Faithfulness and Verbosity
+      authors: Meek et al.
+      year: 2025
+      link: https://arxiv.org/abs/2510.27378
+      description: Exploring how the completeness and faithfulness of reasoning relate to monitorability.
+  connections:
+    - id: faithfulness-and-monitorability
+      title: Is faithfulness necessary for monitorability?
+      description: Exploring whether reasoning can be useful for predicting behavior without faithfully explaining it.
+    - id: reasoning-and-interpretability
+      title: Does reasoning make models more interpretable?
+      description: Longer reasoning traces give us more text to inspect, but do they give us more insight into how a model reaches its decisions?
+
+- title: What do causal interventions actually tell us?
+  description: The difference between finding information inside a model and showing that the model uses it.
+  papers:
+    - id: meng-2022
+      title: Locating and Editing Factual Associations in GPT
+      authors: Meng et al.
+      year: 2022
+      link: https://arxiv.org/abs/2202.05262
+      description: Causal localization of computations involved in factual recall.
+    - id: zhang-nanda-2023
+      title: "Towards Best Practices of Activation Patching in Language Models: Metrics and Methods"
+      authors: Zhang and Nanda
+      year: 2023
+      link: https://arxiv.org/abs/2309.16042
+      description: How intervention choices and evaluation metrics influence mechanistic interpretability findings.
+    - id: heimersheim-nanda-2024
+      title: How to Use and Interpret Activation Patching
+      authors: Heimersheim and Nanda
+      year: 2024
+      link: https://arxiv.org/abs/2404.15255
+      description: Understanding what activation patching results establish and how to avoid misinterpreting them.
+  connections:
+    - id: knowing-versus-using
+      title: Knowing versus using
+      description: Does finding information inside a model establish that it uses it?
+
+- title: How do models plan?
+  description: Goal representation, planning, strategic reasoning, and how models understand future consequences.
+  papers: []

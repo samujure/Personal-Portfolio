@@ -1,0 +1,6 @@
+{%- comment -%}
+  A title that links to its page only if the page has been written and published.
+  include.collection: notes | essays | projects   include.id: file name without .md   include.title: text
+{%- endcomment -%}
+{%- assign entry_doc = site[include.collection] | where: "slug", include.id | first -%}
+{%- if entry_doc -%}<a href="{{ entry_doc.url | relative_url }}">{{ include.title }}</a>{%- else -%}{{ include.title }}{%- endif -%}

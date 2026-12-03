@@ -1,83 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research notes — Srivamsi Amujure</title>
-<meta name="description" content="Research notes by Srivamsi Amujure: notes from the CoT paper, replication logs and InkTeX reproduction notes.">
-<meta property="og:title" content="Research notes — Srivamsi Amujure">
-<meta property="og:description" content="Research notes by Srivamsi Amujure: notes from the CoT paper, replication logs and InkTeX reproduction notes.">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<script src="js/landscape.js"></script>
-<link rel="stylesheet" href="css/site.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Srivamsi Amujure</a>
-    <nav class="nav" aria-label="Site">
-      <a href="index.html">Home</a>
-      <a href="research.html">Research</a>
-      <a href="notes.html" aria-current="page">Notes</a>
-      <a href="writing.html">Writing</a>
-      <a href="projects.html">Projects</a>
-      <a href="shelf.html">Shelf</a>
-      <a href="cv.html">CV</a>
-    </nav>
-  </div>
-</header>
-<hr class="rule">
-
+---
+layout: default
+title: Research notebook
+description: Srivamsi Amujure's research notebook. Papers he's reading, connections between them, open questions and experiments.
+---
 <main id="main" class="page">
   <div class="wrap">
-    <h1>Research notes</h1>
-    <p class="intro">Working notes. Rougher than the writing.</p>
-
-    <div class="group" id="curious">
-      <h2>Things I'm curious about</h2>
-      <p>Some questions I've been thinking about lately and would love to explore further:</p>
-      <ul class="questions">
-        <li>When can we trust a language model's reasoning as an explanation of its behavior?</li>
-        <li>Can we detect when models engage in long-term or strategic reasoning?</li>
-        <li>What can we learn from a model's internal representations that we cannot learn from its outputs alone?</li>
-        <li>Can understanding the causal mechanisms behind model behavior help us build better oversight systems?</li>
-        <li>How do we ensure our ability to understand and monitor AI keeps up with its capabilities?</li>
-      </ul>
-      <p>Some of these may turn into research projects, others may just remain things I think and write about. If you're working on anything related, <a href="mailto:amujuresrivamsi@gmail.com">I'd love to chat</a>.</p>
+    <h1>Research notebook</h1>
+    <div class="intro">
+      <p>A working notebook of papers I'm reading, things I'm trying to understand, experiments, and half-formed research ideas. Mostly for my own learning, but hopefully useful to others too.</p>
+      <p>These aren't polished essays, and my understanding of things will probably change over time.</p>
     </div>
 
-    <div class="group">
-      <h2>Notes from the CoT paper</h2>
-      <ul class="entries">
-        <li><span class="when"><span class="tbd">date</span></span><div><h3><span class="tbd">first note</span></h3></div></li>
+    <!-- Reading threads: _data/reading.yml -->
+    {%- for thread in site.data.reading %}
+    <section class="thread">
+      <h2>{{ thread.title }}</h2>
+      <p class="thread-desc">{{ thread.description }}</p>
+      {%- if thread.papers.size > 0 or thread.connections.size > 0 %}
+      <ul class="notebook">
+        {%- for p in thread.papers %}
+        <li>
+          <h3>{% include entry-title.html collection="notes" id=p.id title=p.title %}</h3>
+          <p class="byline">{{ p.authors }}, {{ p.year }} · <a href="{{ p.link }}">Paper</a></p>
+          <p>{{ p.description }}</p>
+        </li>
+        {%- endfor %}
+        {%- for c in thread.connections %}
+        <li class="connection">
+          <h3>{% include entry-title.html collection="notes" id=c.id title=c.title %}</h3>
+          <p>{{ c.description }}</p>
+        </li>
+        {%- endfor %}
       </ul>
-    </div>
+      {%- endif %}
+    </section>
+    {%- endfor %}
 
-    <div class="group">
-      <h2>Replication logs</h2>
-      <ul class="entries">
-        <li><span class="when"><span class="tbd">date</span></span><div><h3><span class="tbd">first log</span></h3></div></li>
+    <!-- Open questions: _data/notebook.yml -->
+    <section class="thread">
+      <h2>Open questions</h2>
+      <p class="thread-desc">{{ site.data.notebook.questions_intro }}</p>
+      <ul class="notebook">
+        {%- for q in site.data.notebook.questions %}
+        <li>
+          <h3>{% include entry-title.html collection="notes" id=q.id title=q.title %}</h3>
+          {%- for para in q.text %}
+          <p>{{ para }}</p>
+          {%- endfor %}
+        </li>
+        {%- endfor %}
       </ul>
-    </div>
+      <p class="thread-desc">{{ site.data.notebook.questions_outro | replace: "I'd love to hear from you", "<a href='mailto:amujuresrivamsi@gmail.com'>I'd love to hear from you</a>" }}</p>
+    </section>
 
-    <div class="group">
-      <h2>InkTeX reproduction notes</h2>
-      <ul class="entries">
-        <li><span class="when"><span class="tbd">date</span></span><div><h3><span class="tbd">first note</span></h3></div></li>
+    <!-- Experiments and replications: _data/notebook.yml -->
+    <section class="thread">
+      <h2>Experiments and replications</h2>
+      <p class="thread-desc">{{ site.data.notebook.experiments_intro }}</p>
+      <ul class="notebook">
+        {%- for x in site.data.notebook.experiments %}
+        <li>
+          <h3>{% include entry-title.html collection="notes" id=x.id title=x.title %}</h3>
+          <p>{{ x.description }}</p>
+        </li>
+        {%- endfor %}
       </ul>
-    </div>
+    </section>
   </div>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <span>Srivamsi Amujure · UC San Diego · <a href="mailto:amujuresrivamsi@gmail.com">amujuresrivamsi@gmail.com</a></span>
-    <span>Landscape: <a href="https://github.com/LingDong-/shan-shui-inf">{Shan, Shui}*</a> by Lingdong Huang</span>
-  </div>
-</footer>
-</body>
-</html>

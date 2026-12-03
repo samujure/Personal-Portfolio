@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{%- comment -%} Find this note's entry in the notebook data, so the title and paper details live in one place. {%- endcomment -%}
+{%- assign entry = nil -%}
+{%- for thread in site.data.reading -%}
+  {%- for p in thread.papers -%}{%- if p.id == page.slug -%}{%- assign entry = p -%}{%- endif -%}{%- endfor -%}
+  {%- for c in thread.connections -%}{%- if c.id == page.slug -%}{%- assign entry = c -%}{%- endif -%}{%- endfor -%}
+{%- endfor -%}
+{%- for q in site.data.notebook.questions -%}{%- if q.id == page.slug -%}{%- assign entry = q -%}{%- endif -%}{%- endfor -%}
+{%- for x in site.data.notebook.experiments -%}{%- if x.id == page.slug -%}{%- assign entry = x -%}{%- endif -%}{%- endfor -%}
+{%- assign heading = entry.full_title | default: entry.title | default: page.title -%}
+<main id="main" class="page">
+  <article class="wrap article">
+    <p class="back"><a href="{{ '/notes.html' | relative_url }}">Research notebook</a></p>
+    <h1>{{ heading }}</h1>
+    {%- if entry.authors %}
+    <p class="byline">{{ entry.authors }}, {{ entry.year }} · <a href="{{ entry.link }}">Paper</a></p>
+    {%- endif %}
+    {%- if page.updated %}
+    <p class="byline">Updated {{ page.updated | date: "%-d %B %Y" }}</p>
+    {%- endif %}
+    <div class="prose">
+{{ content }}
+    </div>
+  </article>
+</main>

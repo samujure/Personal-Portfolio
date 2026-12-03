@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page.url == "/" or page.url == "/index.html" %}{% assign full_title = site.title %}{% else %}{% capture full_title %}{{ page.title }} — {{ site.title }}{% endcapture %}{% endif %}
+{%- assign desc = page.description | default: site.description | strip_html | strip_newlines %}
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<meta property="og:title" content="{{ full_title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:image" content="{{ '/img/portrait.jpg' | absolute_url }}">
+<link rel="icon" href="{{ '/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<script src="{{ '/js/landscape.js' | relative_url }}"></script>
+<link rel="stylesheet" href="{{ '/css/site.css' | relative_url }}">
+{%- if page.math %}
+{% include math.html %}
+{%- endif %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ '/index.html' | relative_url }}">{{ site.title }}</a>
+    <nav class="nav" aria-label="Site">
+      {%- for item in site.data.nav %}
+      {%- assign here = false %}
+      {%- if page.url == item.url %}{% assign here = true %}{% endif %}
+      {%- if item.url == "/index.html" and page.url == "/" %}{% assign here = true %}{% endif %}
+      {%- if item.collection and page.collection == item.collection %}{% assign here = true %}{% endif %}
+      <a href="{{ item.url | relative_url }}"{% if here %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+</header>
+<hr class="rule">
+
+{{ content }}
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>{{ site.title }} · UC San Diego · <a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
+    <span>Landscape: <a href="https://github.com/LingDong-/shan-shui-inf">{Shan, Shui}*</a> by Lingdong Huang</span>
+  </div>
+</footer>
+</body>
+</html>

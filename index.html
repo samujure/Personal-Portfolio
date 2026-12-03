@@ -1,38 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Srivamsi Amujure</title>
-<meta name="description" content="Srivamsi (Vamsi) Amujure, Math-CS at UC San Diego. Interpretability research at Algoverse.">
-<meta property="og:title" content="Srivamsi Amujure">
-<meta property="og:description" content="Srivamsi (Vamsi) Amujure, Math-CS at UC San Diego. Interpretability research at Algoverse.">
-<meta property="og:image" content="https://samujure.github.io/Personal-Portfolio/img/portrait.jpg">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<script src="js/landscape.js"></script>
-<link rel="stylesheet" href="css/site.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Srivamsi Amujure</a>
-    <nav class="nav" aria-label="Site">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="research.html">Research</a>
-      <a href="notes.html">Notes</a>
-      <a href="writing.html">Writing</a>
-      <a href="projects.html">Projects</a>
-      <a href="shelf.html">Shelf</a>
-      <a href="cv.html">CV</a>
-    </nav>
-  </div>
-</header>
-<hr class="rule">
-
+---
+layout: default
+title: Home
+---
 <main id="main">
 <!-- ======================= OPENING BLURB ======================= -->
 <section class="hero">
@@ -44,7 +13,10 @@
       I'm a third-year Math-CS undergrad at UC San Diego, originally from India. I think AI is getting more capable much faster than we're getting at understanding it, and I want to help close that gap.
     </p>
     <p>
-      I'm currently mentored by <a href="https://darpanaswal.github.io/#research">Darpan Aswal</a> at the <a href="research.html">Algoverse</a> fellowship, studying chain-of-thought faithfulness in language models and investigating when a model's reasoning actually drives its answer. I also enjoy building things I wish existed, like <a href="https://github.com/samujure/InkTeX">InkTeX</a>.
+      I'm currently mentored by <a href="https://darpanaswal.github.io/#research">Darpan Aswal</a> at the <a href="research.html">Algoverse</a> fellowship, studying chain-of-thought faithfulness in language models and investigating when a model's reasoning actually drives its answer. More broadly, I'm interested in understanding how models arrive at their decisions and whether we can use that understanding to make them safer.
+    </p>
+    <p>
+      I also enjoy building things I wish existed, like <a href="https://github.com/samujure/InkTeX">InkTeX</a>.
     </p>
     <p>
       Outside of research, I'm a huge Batman fan (and comics in general), enjoy fantasy literature, and have been slowly finding my way into philosophy and ancient literature. I've also been trying to write a novel of my own. My <a href="shelf.html">reading list</a> is here if you're looking for recommendations.
@@ -74,7 +46,7 @@
       <div class="card">
         <a class="tile" href="research.html"><img src="img/tiles/cot.svg" alt="Chalk sketch: a question, four reasoning steps and an answer in a chain; a corrupted run above patches step three, and a note asks whether the answer moves" width="800" height="500"></a>
         <h3><a href="research.html">Does Chain-of-Thought Causally Affect Model Behavior?</a></h3>
-        <div class="meta">Algoverse · EACL 2027 workshop, in preparation</div>
+        <div class="meta">Preprint in preparation · Algoverse</div>
         <p>Reading a model's reasoning is only a useful safety check if that reasoning actually drives the answer. We test this on instruct and reasoning models by separating three questions: is the answer readable before reasoning starts, does the model use its reasoning, and does it need it. We use paired questions that expose a model's answer biases.</p>
         <div class="card-links">
           <a href="research.html">details</a>
@@ -107,7 +79,7 @@
         <a class="tile" href="projects.html#doomsday"><img src="img/tiles/doomsday.svg" alt="Chalk sketch: a half-circle gauge labelled P of catastrophe fed by five risk domains, above the formula P of catastrophe equals P of danger times P of catastrophe given danger" width="800" height="500"></a>
         <h3><a href="projects.html#doomsday">Doomsday Model</a></h3>
         <div class="meta">Probabilistic risk model · in progress</div>
-        <p>A quantitative alternative to the Doomsday Clock. It models catastrophic risk across domains as the chance of entering a dangerous state times the chance that state turns catastrophic, using event-driven and hidden-state models calibrated against outcomes.</p>
+        <p>A quantitative alternative to the Doomsday Clock. It models catastrophic risk across domains as the chance of entering a dangerous state times the chance that state turns catastrophic, using event-driven and hidden-state models.</p>
         <div class="card-links">
           <a href="https://github.com/samujure/DoomsdayModel">code</a>
         </div>
@@ -117,14 +89,38 @@
   </div>
 </section>
 
+<!-- ======================= RESEARCH NOTEBOOK ======================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Research notebook</h2>
+    </div>
+    <p class="note-plain">I keep notes on papers I'm reading, experiments I'm trying, and research questions I find interesting. They're mostly a way of organizing my own thoughts, but I hope they might be useful to others too. <a href="notes.html">Explore my research notebook.</a></p>
+  </div>
+</section>
+
 <!-- ======================= WRITING ======================= -->
+{%- assign essays = site.essays | sort: "date" | reverse %}
 <section class="section">
   <div class="wrap">
     <div class="section-head">
       <h2>Writing</h2>
       <a class="more" href="writing.html">All writing</a>
     </div>
-    <p class="note">Putting a few pieces together; up soon.</p>
+    {%- if essays.size > 0 %}
+    <ul class="notebook">
+      {%- for e in essays limit: 3 %}
+      {%- assign entry = site.data.writing | where: "id", e.slug | first %}
+      <li>
+        <h3><a href="{{ e.url | relative_url }}">{{ entry.title | default: e.title }}</a></h3>
+        <p class="byline">{{ e.date | date: "%-d %B %Y" }}</p>
+        <p>{{ e.description | default: entry.description }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="note">I'm currently working on a few pieces.</p>
+    {%- endif %}
   </div>
 </section>
 
@@ -136,46 +132,9 @@
     </div>
     <!-- one <li> per line; <small> is the optional second line -->
     <ul class="list">
-      <li><span class="when">Jul 2026 –</span><span class="what">Algoverse, student researcher in mechanistic interpretability <small>CoT faithfulness research, mentored by Darpan Aswal (Université Grenoble Alpes)</small></span></li>
+      <li><span class="when">Jul 2026 –</span><span class="what">Algoverse, student researcher in mechanistic interpretability <small>Chain-of-thought faithfulness research, mentored by Darpan Aswal (Université Grenoble Alpes)</small></span></li>
       <li><span class="when">2025</span><span class="what">Scripps Institution of Oceanography, Development Assistant <small>Automated donor-data processing and recurring campaign workflows in Python</small></span></li>
     </ul>
   </div>
 </section>
-
-<!-- ======================= EARLIER EXPERIENCE ======================= -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Earlier experience</h2>
-    </div>
-    <ul class="list">
-      <li><span class="when">2023</span><span class="what">Indian Institute of Soil and Water Conservation (IISWC) <small>Geospatial mapping with ArcGIS</small></span></li>
-      <li><span class="when">2023</span><span class="what">SPARC <small>Machine learning on elephant migration data</small></span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ======================= TRAINING AND COMMUNITY ======================= -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Training and community</h2>
-    </div>
-    <ul class="list">
-      <li><span class="when">2026</span><span class="what">ARENA <small>Self-study</small></span></li>
-      <li><span class="when">2026</span><span class="what">AIA UCSD</span></li>
-      <li><span class="when">2024</span><span class="what"><a href="https://spis.ucsd.edu/">UCSD SPIS</a> <small>Data pipeline project. One of the best times of my life.</small></span></li>
-      <!-- Add once finished: <li><span class="when">2027</span><span class="what">BlueDot Impact, Technical AI Safety</span></li> -->
-    </ul>
-  </div>
-</section>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <span>Srivamsi Amujure · UC San Diego · <a href="mailto:amujuresrivamsi@gmail.com">amujuresrivamsi@gmail.com</a></span>
-    <span>Landscape: <a href="https://github.com/LingDong-/shan-shui-inf">{Shan, Shui}*</a> by Lingdong Huang</span>
-  </div>
-</footer>
-</body>
-</html>

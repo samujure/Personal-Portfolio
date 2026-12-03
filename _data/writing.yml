@@ -1,0 +1,19 @@
+# Essays I'm working on. Each one shows on the Writing page as a title and a line, with no link.
+# Once _essays/<id>.md is published (set a date and remove "published: false"), it moves to the
+# top of the page with its date and a link, and this entry stops showing on its own.
+
+- id: understanding-intelligence
+  title: Understanding intelligence before we build more of it
+  description: Why I'm interested in AI safety, and why I think the gap between what AI systems can do and what we understand about them matters.
+- id: understanding-a-neural-network
+  title: What does it mean to understand a neural network?
+  description: What are we actually asking for when we say we want to understand a model? Is being able to predict its behavior enough, or do we need to understand the mechanisms responsible for it?
+- id: reasoning-and-explaining
+  title: Reasoning and explaining are not the same thing
+  description: An exploration of the distinction between arriving at a conclusion and producing a convincing explanation for it.
+- id: the-things-we-outsource
+  title: The things we outsource
+  description: Some thoughts on what happens when we begin outsourcing parts of our thinking to machines, and which parts might be worth holding on to.
+- id: reading-the-ancients
+  title: Reading the ancients
+  description: Some thoughts from reading Homer, Herodotus, the Mahabharata, and other ancient works, and what makes these stories worth returning to today.

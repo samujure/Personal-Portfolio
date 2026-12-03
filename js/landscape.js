@@ -12,6 +12,8 @@
   var asked = /[?&]landscape=(\d+)/.exec(location.search);
   if (asked && seeds.indexOf(+asked[1]) !== -1) seed = +asked[1];
 
-  var url = new URL('img/shanshui/' + seed + '.webp', document.baseURI).href;
+  // resolve from this script's own address, so pages in sub-folders (notes, essays) work too
+  var here = (document.currentScript && document.currentScript.src) || document.baseURI;
+  var url = new URL('../img/shanshui/' + seed + '.webp', here).href;
   document.documentElement.style.setProperty('--landscape', 'url("' + url + '")');
 })();

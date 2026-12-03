@@ -35,6 +35,10 @@ The lettering in `img/tiles/*.svg` is drawn from the Hershey fonts, read at buil
 - The Hershey Fonts were originally created by Dr. A. V. Hershey while working at the U. S. National Bureau of Standards.
 - The format of the Font data in this distribution was originally created by James Hurt, Cognition, Inc., 900 Technology Park Drive, Billerica, MA 01821.
 
+## KaTeX
+
+Pages with `math: true` load [KaTeX](https://katex.org/) 0.16.11 from jsDelivr at run time to render equations. It is not included in this repository. KaTeX is licensed under the MIT License, copyright (c) 2013-2020 Khan Academy and other contributors.
+
 ## Newsreader
 
 The typeface is Newsreader, loaded from Google Fonts at run time and not included in this repository. It is licensed under the SIL Open Font License 1.1.
