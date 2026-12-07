@@ -14,6 +14,7 @@ Vamsi's personal site: seven pages in a clean academic layout (a short intro bes
 - No idea lab and no games on the site.
 - Pictures (tiles) only on the home page's Selected work cards, three or four of them. Projects, Research and every other page are text. Each tile is a function in `tools/tiles.py`: chalk on slate, hand-wobbled lines, Hershey single-stroke lettering. Draw new ones there; never paste in a finished image.
 - The home intro is Vamsi's own text; change it only when he asks. Other copy is professional and plain, first person, sentence case. Project and research summaries are Vamsi's own words: what the problem is and what he did about it, no numbers. Use them as written; don't rewrite them into something that sounds generated. Product names and acronyms keep their case (LaTeX, PyPI, ML).
+- In essays and notes, italics only for titles, authors and quotes, never a sentence or phrase for emphasis. The site's italic labels (dates, card subtitles, back links) stay as they are.
 - The research page is set like a publication list (status, title, affiliation, abstract, links). Hide the author list and paper/code links until they exist. Never state a result or method detail Vamsi has not confirmed, and nothing confidential from the collaborative paper.
 - Paper titles, authors, years and links in `_data/reading.yml` are checked against arXiv. Check any new one the same way.
 - Don't write notes, essays or results on Vamsi's behalf. Drafts hold section headings only.
