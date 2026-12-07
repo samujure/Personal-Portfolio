@@ -1,0 +1,115 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage[left=0.55in,right=0.55in,top=0.4506in,bottom=0.4in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[hidelinks,pdftitle={Srivamsi Amujure, CV},pdfauthor={Srivamsi Amujure}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\urlstyle{same}
+
+% Section titles: bold, upper case, rule underneath
+\titleformat{\section}{\raggedright\large\bfseries}{}{0em}{\MakeUppercase}[\titlerule]
+\titlespacing*{\section}{0pt}{8.1pt}{7.5pt}
+
+% An entry with two lines: organisation and date, then role and place
+\newcommand{\entry}[4]{%
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \small\textbf{#1} & \small #2 \\[-1.5pt]
+    \small\textit{#3} & \small\textit{#4} \\
+  \end{tabular*}\par\vspace{-1.3pt}}
+
+% A one-line entry: name, description and links on the left, date on the right
+\newcommand{\project}[2]{%
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \small #1 & \small #2 \\
+  \end{tabular*}\par\vspace{-0.7pt}}
+
+\newcommand{\gap}{\hspace{1em}}
+
+\newenvironment{bullets}{%
+  \vspace{-1.2pt}\begin{itemize}[leftmargin=12pt,labelsep=5pt,itemsep=0.4pt,topsep=0pt,parsep=0pt,partopsep=0pt]
+  \small}{\end{itemize}\vspace{-0.9pt}}
+
+\begin{document}
+
+%---------- HEADING ----------
+\begin{center}
+  {\huge\bfseries Srivamsi Amujure}\\[3pt]
+  \footnotesize
+  \href{mailto:amujuresrivamsi@gmail.com}{amujuresrivamsi@gmail.com}\gap
+  \href{https://samujure.github.io/Personal-Portfolio/}{samujure.github.io/Personal-Portfolio}\gap
+  \href{https://github.com/samujure}{GitHub}\gap
+  \href{https://linkedin.com/in/srivamsi-amujure}{LinkedIn}
+\end{center}
+\vspace{-13.6pt}
+
+%---------- EDUCATION ----------
+\section{Education}
+\entry{University of California, San Diego}{San Diego, CA}{B.S. in Mathematics and Computer Science}{Expected June 2028}
+\begin{bullets}
+  \item Coursework: Machine Learning, Optimization, Numerical Analysis, Probability \& Statistics, Algorithms, Modern Algebra
+\end{bullets}
+
+%---------- RESEARCH INTERESTS ----------
+\section{Research Interests}
+{\small CoT faithfulness and monitorability; interpretability of reasoning models; probing and steering.\par}\vspace{-1.1pt}
+
+%---------- RESEARCH EXPERIENCE ----------
+\section{Research Experience}
+\entry{Algoverse}{Jul 2026 -- Present}{Student Researcher, Mechanistic Interpretability}{Mentor: Darpan Aswal (Université Grenoble Alpes)}
+\begin{bullets}
+  \item Test whether chain-of-thought causally drives answers on reversed question pairs across Llama, Gemma, DeepSeek-R1 and GLM-Z1: is the answer readable before reasoning, used through it, or dependent on it?
+  \item \textbf{Pre-CoT logit lens:} designed and implemented the layerwise YES/NO readout taken before any reasoning, recovering prompt-end hidden states by replaying existing rollouts instead of regenerating them.
+  \item \textbf{CoT necessity:} built the reasoning-model intervention that forces the thinking block closed.
+  \item \textbf{Causal tracing:} ran the full DeepSeek corrupt-and-restore experiment over prompt and CoT residual-stream states, and reworked the recovery heatmaps (weighted, normalized) to stop small corruption drops from inflating recovery.
+  \item \textbf{Steering:} implemented the logistic-regression steering method the team adopted, after diagnosing why difference-of-means needed several natural spreads to flip GLM-Z1's pre-CoT lean; designed norm-matched control diagnostics.
+  \item \textbf{Pilots and data quality:} ran the GLM-Z1 steering pilot on A100s and profiled its cost; audited LLM-judge labels and caught ``corrected'' CoTs that reached the right answer via a false premise.
+\end{bullets}
+
+%---------- PROJECTS ----------
+\section{Selected Projects}
+\project{\textbf{ThriftLM}\gap\textit{Plan cache for LLM agents}\gap\href{https://pypi.org/project/thriftlm}{PyPI}\gap\href{https://samujure.github.io/ThriftLM/}{docs}}{2024 -- 2026}
+\begin{bullets}
+  \item Caches reusable reasoning plans instead of query--response pairs, validating cache hits before skipping the planner; cut planning-call cost by 40--50\% in Minions and LangGraph plan-and-act workflows.
+\end{bullets}
+\project{\textbf{InkTeX}\gap\textit{Real-time handwritten math to LaTeX}\gap\href{https://www.youtube.com/watch?v=Hp_F7IELwfE}{demo}\gap\href{https://github.com/samujure/BUDDHI.v0.1.0}{code}}{2026 -- Present}
+\begin{bullets}
+  \item \textbf{v1:} trained a custom CNN to 98.76\% accuracy on 72 symbol classes from 270k images with 2D structure parsing; shipped as a client-side ONNX Chrome extension.
+  \item \textbf{v2 (in development):} a local-first, handwriting-first LaTeX editor built on the Saber ink engine, with a stroke-based model trained on MathWriting that converts handwritten math to LaTeX live as you write.
+\end{bullets}
+\project{\textbf{Doomsday Model}\gap\textit{Probabilistic catastrophic-risk model}\gap\href{https://github.com/samujure/DoomsdayModel}{code}}{2026}
+\begin{bullets}
+  \item Built a multi-domain catastrophic-risk model, P(danger state) $\times$ P(catastrophe $\mid$ danger state), using Hawkes processes and hidden Markov models calibrated with Brier scores.
+\end{bullets}
+
+%---------- OTHER EXPERIENCE ----------
+\section{Other Experience}
+\entry{Scripps Institution of Oceanography, UC San Diego}{Jun 2025 -- Dec 2025}{Development Assistant}{San Diego, CA}
+\begin{bullets}
+  \item Automated donor-data processing in Python ($\sim$1,000 records a month) and built reusable scripts for recurring campaigns, saving 1--4 hours of manual work per run.
+\end{bullets}
+\project{\textbf{IISWC}\gap Geospatial mapping with ArcGIS}{2023}
+\project{\textbf{SPARC}\gap Machine learning on elephant migration data}{2023}
+
+%---------- TRAINING ----------
+\section{Training \& Community}
+\project{\textbf{AIA UCSD}\gap\textit{AI safety club at UC San Diego}, member}{2026 -- Present}
+\project{\textbf{ARENA}\gap\textit{Alignment Research Engineer Accelerator curriculum}, self-study}{2026}
+\project{\textbf{UCSD SPIS}\gap\textit{Summer Program for Incoming Students}}{2024}
+
+%---------- SKILLS ----------
+\section{Technical Skills}
+{\small
+\textbf{Interpretability \& Evaluation}: logit lens, causal tracing, activation patching, linear probes, steering, LLM-as-judge evals\\
+\textbf{ML}: PyTorch, Hugging Face Transformers, vLLM, ONNX, TensorFlow, FAISS, SBERT, LangGraph\\
+\textbf{Languages \& Tools}: Python, JavaScript, SQL, Docker, PostgreSQL, Git, React, D3, LaTeX\par}
+
+\end{document}

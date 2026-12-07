@@ -16,7 +16,7 @@
 
 - id: thriftlm
   title: ThriftLM
-  when: 2024 – present
+  when: 2024 – 2026
   stack: Python, Redis, Supabase pgvector
   summary: >-
     Agent workflows keep paying an LLM to re-plan tasks they've already solved. ThriftLM caches reusable plans instead
@@ -29,7 +29,7 @@
 
 - id: doomsday
   title: Doomsday Model
-  when: 2026 · in progress
+  when: 2026
   stack: React, D3, LaTeX
   summary: >-
     A quantitative alternative to the Doomsday Clock. It models catastrophic risk across domains as the chance of

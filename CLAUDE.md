@@ -20,6 +20,7 @@ Vamsi's personal site: seven pages in a clean academic layout (a short intro bes
 - Don't write notes, essays or results on Vamsi's behalf. Drafts hold section headings only.
 - Numbers on the page must be real and checkable. Leave out anything unknown rather than showing a placeholder.
 - The email on the site is amujuresrivamsi@gmail.com (home links, CV, and the "reach out" and recommendation links). Not in the footer. Never add a phone number.
+- The CV PDF (`Srivamsi_Amujure_CV.pdf`, source in `tools/cv/`) is public: no phone number in it, and no unpublished Algoverse results or experiment numbers until the paper is out. Keep its dates in step with `cv.html`, the home cards and `_data/projects.yml`.
 - Only use photos Vamsi took or has permission to use. No press photos, no stock, nothing lifted from another site. Strip metadata (location) from any photo before committing it.
 - Keep the credits: {Shan, Shui}* (MIT) in the footer, and both it and the Hershey fonts in `THIRD_PARTY.md`.
 - Keep it accessible: every image has alt text, the skip link stays, links are real links, and the hover lift is off under `prefers-reduced-motion`.
@@ -37,7 +38,6 @@ It builds the site with Jekyll, serves it, opens every page (published notes, es
 ## Backlog, one sitting each
 
 1. Paper and code links, and the author list, for the research paper once it's public.
-2. CV PDF.
-3. Shelf backend: send recommendations somewhere Vamsi can approve them before they show. Until then it's an email link.
-4. Share card: an Open Graph image.
-5. Custom domain.
+2. Shelf backend: send recommendations somewhere Vamsi can approve them before they show. Until then it's an email link.
+3. Share card: an Open Graph image.
+4. Custom domain.
