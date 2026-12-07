@@ -8,6 +8,8 @@
 - id: the-things-we-outsource
   title: The things we outsource
   description: Some thoughts on what happens when we begin outsourcing parts of our thinking to machines, and which parts might be worth holding on to.
-- id: reading-the-ancients
-  title: Reading the ancients
-  description: Some thoughts from reading Homer, Herodotus, the Mahabharata, and other ancient works, and what makes these stories worth returning to today.
+
+# Hidden for now. To bring it back, remove the "# " from the three lines below.
+# - id: reading-the-ancients
+#   title: Reading the ancients
+#   description: Some thoughts from reading Homer, Herodotus, the Mahabharata, and other ancient works, and what makes these stories worth returning to today.
