@@ -50,7 +50,7 @@ The Notes and Writing pages show no status labels. An entry is a title, its auth
 - **Research page, CV:** `research.html`, `cv.html`.
 - **Landscapes:** run `python3 tools/shanshui.py /path/to/shan-shui-inf/index.html SEED`, open any page with `?landscape=SEED` to look at it, then add the seed to the list in `js/landscape.js`. `DAYS_PER_FRAME` there sets how often it changes.
 - **Portrait:** replace `img/portrait.jpg` with a square photo you took, about 480 px, with its metadata stripped (`convert in.jpg -auto-orient -strip -resize 480x480^ -gravity center -extent 480x480 img/portrait.jpg`).
-- **CV PDF:** save it as `cv.pdf` in the root; the line to uncomment is at the top of `cv.html`.
+- **CV PDF:** `Srivamsi_Amujure_CV.pdf` in the root, linked at the top of `cv.html`. Its source is `tools/cv/Srivamsi_Amujure_CV.tex`: edit it, run `pdflatex` in `tools/cv/`, and copy the PDF over the old one. Keep the file name so the link keeps working. No phone number, and no unpublished Algoverse numbers until the paper is out.
 - **Paper and code links for the research paper:** the lines to uncomment are in `research.html`.
 
 ## What's where
@@ -67,7 +67,7 @@ The Notes and Writing pages show no status labels. An entry is a title, its auth
 | `css/site.css` | All the styling. Colours and fonts are variables at the top |
 | `js/landscape.js` | Picks the background landscape: a new one every two days |
 | `img/` | Portrait, landscapes, card pictures |
-| `tools/` | `check.py` (tests every page), `tiles.py` (card pictures), `shanshui.py` (landscapes) |
+| `tools/` | `check.py` (tests every page), `tiles.py` (card pictures), `shanshui.py` (landscapes), `cv/` (LaTeX source of the CV PDF) |
 
 ## Check a change before publishing it
 
