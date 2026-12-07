@@ -4,7 +4,7 @@ math: false
 ---
 In Frank Herbert's [*Dune*](https://en.wikipedia.org/wiki/Dune_%28novel%29), humanity rids itself of thinking machines through the [Butlerian Jihad](https://en.wikipedia.org/wiki/Butlerian_Jihad). What it does not rid itself of is intellectual dependence. In place of computers, it trains [Mentats](https://en.wikipedia.org/wiki/Mentat). It becomes reliant on the Spacing Guild and the Bene Gesserit, and eventually places its faith in Paul Atreides.
 
-*The machines were gone. Humanity's willingness to surrender judgment wasn't.*
+The machines were gone. Humanity's willingness to surrender judgment wasn't.
 
 Herbert's distrust of blind faith applies just as much to humans as it does to machines. The problem is not that something else is capable of thinking better than us, but that we might see its ability as a reason to abandon our own. It is a problem worth revisiting with the rise of large language models.
 
@@ -32,7 +32,7 @@ When I read philosophy, I am hardly expecting to arrive at a conclusion that no 
 
 Much of the value lies in arriving at an understanding ourselves. In questioning an idea, struggling with it, and sometimes changing what we previously believed. A machine could provide me with the conclusions of every philosopher I wish to read, but that would not be the same as developing a philosophy of my own.
 
-*Thinking is not merely a means through which we produce knowledge, but also a means through which we develop and express ourselves.*
+Thinking is not merely a means through which we produce knowledge, but also a means through which we develop and express ourselves.
 
 As technology relieved us of much of our physical labour, exercise became something we deliberately chose to do. We now lift weights that need not be lifted and run distances we could otherwise cover in a car. Perhaps we will have to start exercising our minds in much the same way, through reading, writing, and thinking, even when none of these activities are necessary to produce a result.
 

@@ -10,7 +10,7 @@ Every paper note, connecting note, essay and project write-up already has a draf
 | --- | --- | --- |
 | A paper note, e.g. Turpin et al. | `_notes/turpin-2023.md` | Notes |
 | A connecting note, e.g. "Knowing versus using" | `_notes/knowing-versus-using.md` | Notes |
-| An essay | `_essays/understanding-intelligence.md` (and the other four) | Writing, and the latest three on Home |
+| An essay | `_essays/understanding-intelligence.md` | Writing, and the latest three on Home |
 | A project write-up | `_projects/inktex.md` (and the other three) | Projects |
 
 1. Open the draft. The sections are already there; write under them and delete any you don't need.
@@ -27,6 +27,7 @@ Notes and essays are Markdown.
 - **Code:** fence it with three backticks and the language: ```` ```python ````.
 - **Footnotes and citations:** `a claim[^1]`, then at the bottom `[^1]: Turpin et al., 2023.`
 - **Quotes:** start a line with `> `.
+- **Italics:** only for titles (`*Dune*`), authors and quotes, never for emphasis.
 - **Images and diagrams:** put the file in `img/notes/` (or `img/writing/`, `img/projects/`) and write `![What it shows]({{ '/img/notes/file.png' | relative_url }})`.
 - **Links to other notes:** `[Lanham et al.]({{ '/notes/lanham-2023/' | relative_url }})`.
 
